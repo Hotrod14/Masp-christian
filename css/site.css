@@ -9,9 +9,10 @@ html,body{margin:0;background:#E9E9E9}
   [data-root],.frame-app{height:100vh !important;height:100dvh !important}
 }
 
-/* ---- Microinteracciones: aparición suave (opacidad 0 → 100 en 200 ms) ---- */
+/* ---- Microinteracciones: aparición suave (opacidad 0 → 100 en 300 ms) ---- */
 @keyframes fadeIn200{from{opacity:0}to{opacity:1}}
-.fade-in{animation:fadeIn200 .2s ease-out}
+@keyframes fadeIn300{from{opacity:0}to{opacity:1}}
+.fade-in{animation:fadeIn300 .3s ease-out}
 
 /* ---- Transición suave entre páginas (View Transitions entre documentos) ---- */
 @view-transition{navigation:auto}

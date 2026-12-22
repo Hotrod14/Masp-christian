@@ -138,6 +138,8 @@ Seis campos por cada una: **elemento, trigger, propiedad, valores, duración, ea
 | 7 | Tarjeta de entradas | Entrar a Confirmación | opacity, translateY | 0 → 1, 32 px → 0 | 300 ms, retraso 400 ms | ease-out |
 | 8 | Skeleton del Pago | Carga de datos | opacity | 1 → 0,45 → 1 | 1,4 s, infinita | ease-in-out |
 | 9 | Barra de espera de "Pago recibido" | Estado de espera | left del tramo rojo | −30 % → 100 % | 1,2 s, infinita | linear (loader) |
+| 10 | Calendario completo; info de Pix; QR/código de Pix; formulario de tarjeta | Pulsar "Ver calendario completo"; elegir Pix o tarjeta; generar código Pix | opacity | 0 → 1 | 300 ms | ease-out |
+| 11 | Transición entre páginas (Home, Entradas, Pago, Confirmación) | Navegar con un enlace | opacity (fundido cruzado, View Transitions entre documentos; respaldo con fundido de 200 ms al salir y 250 ms al entrar) | 0 ↔ 1 | 250 ms | ease-in-out |
 
 Desviaciones frente a la tabla de la clase (micro-feedback 100–200 ms; transición de elemento 200–300 ms):
 - La #3 dura 300 ms, por encima del rango de micro-feedback.
