@@ -8,3 +8,22 @@ html,body{margin:0;background:#E9E9E9}
   #dc-root{box-shadow:none}
   [data-root],.frame-app{height:100vh !important;height:100dvh !important}
 }
+
+/* ---- Microinteracciones: aparición suave (opacidad 0 → 100 en 200 ms) ---- */
+@keyframes fadeIn200{from{opacity:0}to{opacity:1}}
+.fade-in{animation:fadeIn200 .2s ease-out}
+
+/* ---- Transición suave entre páginas (View Transitions entre documentos) ---- */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.25s}
+::view-transition-old(root),::view-transition-new(root){animation-timing-function:ease-in-out}
+
+/* Respaldo para navegadores sin View Transitions: entrada y salida con fundido */
+.no-vt #dc-root{animation:fadeIn200 .25s ease-out}
+.no-vt.leaving #dc-root{opacity:0;transition:opacity .2s ease-in}
+
+@media (prefers-reduced-motion:reduce){
+  .fade-in,.no-vt #dc-root{animation:none}
+  .no-vt.leaving #dc-root{transition:none}
+  @view-transition{navigation:none}
+}

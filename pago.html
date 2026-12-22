@@ -6,6 +6,7 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=390, initial-scale=1">
 <link rel="stylesheet" href="css/site.css">
+<link rel="expect" href="#dc-root" blocking="render">
 <script src="vendor/morphdom.min.js"></script>
 <script src="js/dc-lite.js"></script>
 </head>
@@ -201,7 +202,7 @@ button:disabled{cursor:not-allowed}
               </span>
             </button>
             <sc-if value="{{ m.showInfo }}" hint-placeholder-val="{{ false }}">
-              <div id="pix-info" style="padding:14px 14px 20px;background:#DEF0FB;font-size:13px;line-height:18px;color:#000">
+              <div id="pix-info" class="fade-in" style="padding:14px 14px 20px;background:#DEF0FB;font-size:13px;line-height:18px;color:#000">
                 <h3 style="margin:0 0 6px;font-size:18px;line-height:24px;font-weight:700">Pagar con Pix</h3>
                 <b>Paga al instante con Pix, las 24 horas.</b> Al continuar generamos un código QR y un código para copiar y pegar en la app de tu banco.
                 <div style="margin-top:6px;color:#3d3d3d">Si cancelas, el reembolso vuelve por Pix a la misma cuenta en hasta 48 horas.</div>
@@ -212,7 +213,7 @@ button:disabled{cursor:not-allowed}
         </div>
 
         <sc-if value="{{ showPix }}" hint-placeholder-val="{{ false }}">
-          <div style="margin-top:12px;border:2px solid #000;padding:14px">
+          <div class="fade-in" style="margin-top:12px;border:2px solid #000;padding:14px">
             <h3 style="margin:0;font-size:16px;line-height:20px;font-weight:700">Paga con Pix</h3>
             <ol style="margin:8px 0 0;padding-left:20px;font-size:13px;line-height:19px;color:#262626">
               <li>Abre la app de tu banco y entra a Pix.</li>
@@ -245,7 +246,7 @@ button:disabled{cursor:not-allowed}
         </sc-if>
 
         <sc-if value="{{ showCard }}" hint-placeholder-val="{{ false }}">
-          <div style="margin-top:14px;display:flex;flex-direction:column;gap:12px">
+          <div class="fade-in" style="margin-top:14px;display:flex;flex-direction:column;gap:12px">
             <h3 style="margin:0;font-size:16px;line-height:20px;font-weight:700">Datos de la tarjeta</h3>
             <div>
               <label style="display:block;font-size:13px;line-height:18px;font-weight:700">Número de tarjeta
