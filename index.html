@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>MASP · Inicio</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=390, initial-scale=1">
+<link rel="stylesheet" href="css/site.css">
+<script src="vendor/morphdom.min.js"></script>
+<script src="js/dc-lite.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button,a,input{font-family:Inter,system-ui,sans-serif}
+button,a{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #000;outline-offset:2px}
+.sec{padding:0 16px;position:relative}
+.lab{font-size:11px;line-height:14px;font-weight:700;color:#BB222B;margin:0}
+.h2{margin:2px 0 0;font-size:34px;line-height:40px;font-weight:700;color:#000}
+</style>
+</helmet>
+<div style="width:375px;background:#fff;font-family:Inter,system-ui,sans-serif;color:#000;position:relative;overflow:hidden">
+
+  <header style="position:relative;height:106px">
+    <button type="button" aria-label="Abrir menú" style="position:absolute;left:8px;top:48px;width:44px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center">
+      <svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="#BB222B" stroke-width="2" aria-hidden="true"><path d="M1 1h24M1 7h24M1 13h24"/></svg>
+    </button>
+    <img src="assets/logo.png" alt="MASP" style="position:absolute;left:122px;top:50px;width:110px;height:auto;display:block">
+    <div role="group" aria-label="Idioma" style="position:absolute;right:10px;top:20px;display:flex;font-size:20px;line-height:24px;font-weight:700">
+      <button type="button" aria-pressed="true" lang="es" aria-label="Español" style="min-width:32px;height:44px;border:0;background:none;padding:0 3px;font-size:20px;font-weight:700;color:#000">Es</button>
+      <button type="button" aria-pressed="false" lang="pt" aria-label="Português" style="min-width:32px;height:44px;border:0;background:none;padding:0 3px;font-size:20px;font-weight:700;color:#767676">Pt</button>
+      <button type="button" aria-pressed="false" lang="en" aria-label="English" style="min-width:32px;height:44px;border:0;background:none;padding:0 3px;font-size:20px;font-weight:700;color:#767676">En</button>
+    </div>
+    <a href="entradas.html" style="position:absolute;right:14px;top:52px;width:99px;height:40px;background:#BB222B;color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg>
+      Tickets
+    </a>
+  </header>
+
+  <img src="assets/hero.png" alt="Un grupo de jóvenes levanta la mano en una sala del museo mientras un guía presenta obras de arte" style="display:block;width:375px;height:208px;object-fit:cover">
+
+  <div class="sec" style="padding-top:10px;padding-bottom:0">
+    <div style="position:absolute;right:16px;top:12px;width:8px;height:8px;background:#33AE69" aria-hidden="true"></div>
+    <h1 style="margin:0;font-size:32px;line-height:38px;font-weight:700">Arte sin paredes</h1>
+    <p style="margin:0;font-size:22px;line-height:26px;font-weight:400;color:#5b5b5b">Un museo suspendido sobre la Avenida Paulista</p>
+    <a href="entradas.html" style="margin-top:22px;height:42px;background:#BB222B;color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none">
+      Reservar entrada
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div style="position:relative;height:1px;background:#4a4a4a;margin-top:31px" aria-hidden="true">
+    <svg width="22" height="22" viewBox="0 0 22 22" style="position:absolute;left:5px;top:-11px"><path d="M11 0V22M0 11H22" stroke="#BB222B" stroke-width="1" fill="none"/></svg>
+    <div style="position:absolute;right:14px;top:-12px;width:20px;height:23px;background:#FFE159"></div>
+  </div>
+
+  <!-- 01 HORARIOS -->
+  <section class="sec" aria-labelledby="h-hor" style="padding-top:14px;padding-bottom:20px">
+    <p class="lab">01 -</p>
+    <h2 id="h-hor" class="h2">Horarios</h2>
+
+    <div role="group" aria-label="Lugar" style="display:flex;gap:16px;margin-top:20px">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+        <button type="button" aria-pressed="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.name }}</button>
+      </sc-for>
+    </div>
+
+    <div role="status" style="margin-top:13px;height:36px;background:#E4F5EB;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#0F4D2A">Abierto hoy - cierra a las 18:00hrs</div>
+
+    <div style="position:absolute;right:0;top:225px" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 0V24M0 12H24" stroke="#BB222B" stroke-width="1" fill="none"/></svg>
+    </div>
+
+    <div role="list" style="margin-top:34px">
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
+        <div role="listitem" style="{{ r.style }}">
+          <div style="width:100px;flex:none;display:flex;flex-direction:column">
+            <span style="{{ r.dayStyle }}">{{ r.day }}</span>
+            <sc-if value="{{ r.today }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;line-height:12px;font-weight:700;color:#BB222B">Hoy</span></sc-if>
+          </div>
+          <div style="flex:1;font-size:15px;line-height:20px;{{ r.timeStyle }}">{{ r.time }}</div>
+          <sc-if value="{{ r.hasTag }}" hint-placeholder-val="{{ false }}"><span style="background:#FFE159;color:#000;font-size:11px;line-height:14px;font-weight:700;padding:3px 9px">{{ r.tag }}</span></sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="margin-top:10px;display:flex;gap:6px;align-items:center;font-size:13px;line-height:18px;color:#262626">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#262626" stroke-width="1.3" aria-hidden="true" style="flex:none"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4M8 4.75v.5"/></svg>
+      Los días gratis también requieren reserva.
+    </div>
+
+    <h3 style="margin:22px 0 0;font-size:15px;line-height:20px;font-weight:700">Cómo llegar</h3>
+    <div style="margin-top:10px;display:flex;gap:12px;align-items:flex-start">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#BB222B" stroke-width="1.5" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+      <div style="font-size:15px;line-height:21px">
+        <div>Avenida Paulista, 1578, Bela Vista, São Paulo - SP, CEP 01310-200, Brasil</div>
+        <div style="margin-top:8px">Metro Línea 2 Verde, estación Trianon-MASP</div>
+      </div>
+    </div>
+    <div style="position:absolute;right:14px;top:auto;bottom:70px;width:20px;height:23px;background:#FFE159" aria-hidden="true"></div>
+  </section>
+
+  <div style="position:relative;height:1px;background:#4a4a4a;margin-top:6px" aria-hidden="true">
+    <div style="position:absolute;left:5px;top:-5px;width:22px;height:12px;background:#33AE69"></div>
+  </div>
+
+  <!-- 02 EN CARTELERA -->
+  <section class="sec" aria-labelledby="h-car" style="padding-top:20px">
+    <p class="lab">02 -</p>
+    <h2 id="h-car" class="h2">En cartelera</h2>
+    <img src="assets/exposicion.png" alt="Retrato en blanco y negro de una mujer de pelo claro y voluminoso que mira hacia un lado" style="display:block;width:345px;height:196px;object-fit:cover;margin-top:12px">
+    <div style="position:relative;margin-top:14px">
+      <p style="margin:0;font-size:21px;line-height:25px;font-weight:700;color:#5b5b5b">Exposição<br>Manuel Herreros &amp; Mateo<br>Manaure: mi nombre es Venezuela</p>
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;right:-4px;top:0"><path d="M12 0V24M0 12H24" stroke="#BB222B" stroke-width="1" fill="none"/></svg>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:20px;padding-left:2px;padding-bottom:22px">
+      <a href="#exposicion" style="width:160px;height:44px;background:#BB222B;color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none">Ver exposición</a>
+      <a href="#exposiciones" style="flex:1;height:44px;border:3px solid #000;background:#fff;color:#000;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;text-decoration:none">Ver todas</a>
+    </div>
+  </section>
+
+  <div style="position:relative;height:1px;background:#4a4a4a" aria-hidden="true">
+    <svg width="22" height="22" viewBox="0 0 22 22" style="position:absolute;left:5px;top:-11px"><path d="M11 0V22M0 11H22" stroke="#BB222B" stroke-width="1" fill="none"/></svg>
+    <div style="position:absolute;right:14px;top:-12px;width:20px;height:23px;background:#FFE159;opacity:0"></div>
+  </div>
+
+  <!-- 03 COLECCION -->
+  <section class="sec" aria-labelledby="h-col" style="padding-top:14px;padding-bottom:20px">
+    <p class="lab">03 -</p>
+    <h2 id="h-col" class="h2">Colección</h2>
+    <div style="display:flex;gap:23px;margin-top:20px;align-items:flex-start">
+      <div style="width:162px;flex:none;display:flex;flex-direction:column;gap:20px">
+        <img src="assets/coleccion-1.png" alt="Sala del museo con muchas pinturas expuestas sobre caballetes de vidrio" style="display:block;width:162px;height:88px;object-fit:cover">
+        <img src="assets/coleccion-2.png" alt="Gran mural colorido con árboles y figuras sobre un panel de madera" style="display:block;width:162px;height:130px;object-fit:cover">
+      </div>
+      <img src="assets/coleccion-3.png" alt="Pintura de una figura oscura sobre fondo azul, junto a una obra de vidrio con una persona" style="display:block;width:160px;height:226px;object-fit:cover">
+    </div>
+    <p style="margin:48px 0 0;font-size:15px;line-height:20px;color:#4a4a4a">Recorre las obras y colecciones anteriores</p>
+    <a href="#coleccion" style="margin-top:0;min-height:30px;display:inline-flex;align-items:center;gap:12px;font-size:15px;font-weight:700;color:#BB222B;text-decoration:underline">
+      que el museo reúne
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#BB222B" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg>
+    </a>
+  </section>
+
+  <div style="position:relative;height:1px;background:#4a4a4a;margin-top:6px" aria-hidden="true">
+    <div style="position:absolute;left:5px;top:3px;width:22px;height:12px;background:#33AE69"></div>
+  </div>
+
+  <!-- 04 NEWSLETTER -->
+  <section class="sec" aria-labelledby="h-news" style="padding-top:28px;padding-bottom:30px">
+    <p class="lab">04 -</p>
+    <h2 id="h-news" class="h2" style="font-size:36px;line-height:42px">Newsletter</h2>
+    <img src="assets/newsletter.png" alt="Ilustración del edificio del MASP, con su estructura roja suspendida" style="position:absolute;right:24px;top:2px;width:108px;height:auto;display:block">
+    <p style="margin:6px 0 0;font-size:15px;line-height:20px;color:#5b5b5b">Entérate antes de tu próxima visita</p>
+    <label for="news-mail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Correo electrónico</label>
+    <input id="news-mail" type="email" autocomplete="email" placeholder="Correo electrónico" style="display:block;width:345px;height:44px;margin-top:14px;border:2px solid #000;padding:0 10px;font-size:15px;background:#fff;color:#000">
+    <button type="button" style="margin-top:14px;width:345px;height:44px;border:0;background:#BB222B;color:#fff;font-size:15px;font-weight:700">Suscribirme</button>
+  </section>
+
+  <footer style="background:#000;height:84px;display:flex;align-items:center;justify-content:center">
+    <img src="assets/footer.png" alt="MASP" style="display:block;width:75px;height:68px;object-fit:cover">
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":375,"height":2580}}'>
+class Component extends DCLogic {
+  constructor(props){ super(props); this.state = { tab:0 }; }
+  renderVals() {
+    const museo = [
+      {d:'Lunes', t:'Cerrado', closed:true},
+      {d:'Martes', t:'10:00 - 18:00', tag:'Gratis todo el día'},
+      {d:'Miércoles', t:'10:00 - 18:00', today:true},
+      {d:'Jueves', t:'10:00 - 18:00'},
+      {d:'Viernes', t:'10:00 - 21:00', tag:'Gratis 18:00 - 21:00'},
+      {d:'Sábado', t:'10:00 - 18:00'},
+      {d:'Domingo', t:'10:00 - 18:00'}
+    ];
+    const cafe = [
+      {d:'Lunes', t:'Cerrado', closed:true},
+      {d:'Martes', t:'10:00 - 22:00'},
+      {d:'Miércoles', t:'10:00 - 18:00', today:true},
+      {d:'Jueves', t:'10:00 - 18:00'},
+      {d:'Viernes', t:'10:00 - 22:00'},
+      {d:'Sábado', t:'10:00 - 22:00'},
+      {d:'Domingo', t:'10:00 - 18:00'}
+    ];
+    const names = ['Museo','Tienda','Cafetería'];
+    const data = this.state.tab === 2 ? cafe : museo;
+    const tabs = names.map((n, i) => {
+      const on = this.state.tab === i;
+      return {
+        name:n, sel: on ? 'true' : 'false',
+        style:'flex:1;height:57px;border:2px solid #000;background:' + (on ? '#BB222B' : '#fff') + ';color:' + (on ? '#fff' : '#000') + ';font-size:15px;font-weight:700;padding:0',
+        pick: () => this.setState({ tab:i })
+      };
+    });
+    const rows = data.map(r => ({
+      day:r.d, time:r.t, today:!!r.today, hasTag:!!r.tag, tag:r.tag || '',
+      dayStyle:'font-size:15px;line-height:20px;' + (r.closed ? 'color:#5b5b5b;font-weight:400' : 'font-weight:700'),
+      timeStyle: r.closed ? 'color:#5b5b5b' : 'color:#000;font-weight:600',
+      style:'display:flex;align-items:center;gap:8px;min-height:49px;padding:6px 8px;margin:0 -2px;border-bottom:1px solid #D9D9D9;' + (r.today ? 'background:#DEF0FB;border-left:4px solid #BB222B;padding-left:4px;' : '')
+    }));
+    return { tabs, rows };
+  }
+}
+</script>
+</body>
+</html>

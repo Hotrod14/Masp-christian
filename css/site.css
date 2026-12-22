@@ -1,0 +1,10 @@
+/* Marco de teléfono para el prototipo. En escritorio se centra; en celular ocupa toda la pantalla. */
+html,body{margin:0;background:#E9E9E9}
+#dc-root{max-width:390px;margin:0 auto;background:#fff;box-shadow:0 0 0 1px #cfcfcf}
+#dc-root>div{margin-left:auto;margin-right:auto}
+.wide #dc-root{max-width:none;box-shadow:none;background:#fff}
+@media (max-width:500px){
+  html,body{background:#fff}
+  #dc-root{box-shadow:none}
+  [data-root],.frame-app{height:100vh !important;height:100dvh !important}
+}

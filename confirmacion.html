@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Confirmación de compra</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=390, initial-scale=1">
+<link rel="stylesheet" href="css/site.css">
+<script src="vendor/morphdom.min.js"></script>
+<script src="js/dc-lite.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a{font-family:Inter,system-ui,sans-serif;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #000;outline-offset:2px}
+/* El check se dibuja una vez y después entra la entrada con su QR. */
+.draw-a{animation:drawA .3s ease-out .1s backwards}
+.draw-b{animation:drawB .3s ease-out .1s backwards}
+.enter-a{animation:enterA .3s ease-out .4s backwards}
+.enter-b{animation:enterB .3s ease-out .4s backwards}
+@keyframes drawA{from{stroke-dashoffset:1.2}to{stroke-dashoffset:0}}
+@keyframes drawB{from{stroke-dashoffset:1.2}to{stroke-dashoffset:0}}
+@keyframes enterA{from{opacity:0;transform:translateY(32px)}}
+@keyframes enterB{from{opacity:0;transform:translateY(32px)}}
+/* Espera indeterminada: tramo que recorre la barra (loader, easing lineal). */
+.slide{animation:slide 1.2s linear infinite}
+@keyframes slide{0%{left:-30%}100%{left:100%}}
+@media (prefers-reduced-motion:reduce){.draw-a,.draw-b,.enter-a,.enter-b{animation:none}.slide{animation:none;left:13%}}
+</style>
+</helmet>
+<div style="width:390px;min-height:100vh;box-sizing:border-box;background:#fff;font-family:Inter,system-ui,sans-serif;color:#000;padding:0 16px 32px">
+
+  <div style="padding:8px 0 0;display:flex;align-items:center;justify-content:flex-end;height:44px">
+    <div style="font-size:13px;line-height:18px;color:#5b5b5b;font-weight:600">{{ stepText }}</div>
+  </div>
+
+  <div role="group" aria-label="Progreso de la compra">
+    <div style="display:flex;gap:4px">
+      <div style="flex:1;height:4px;background:#BB222B"></div>
+      <div style="flex:1;height:4px;background:#BB222B"></div>
+      <div style="flex:1;height:4px;background:{{ seg3 }}"></div>
+    </div>
+    <div style="display:flex;gap:4px;margin-top:4px;font-size:12px;line-height:16px;color:#5b5b5b;text-align:center">
+      <span style="flex:1">Entradas</span><span aria-current="{{ cur2 }}" style="{{ lab2 }}">Pago</span><span aria-current="{{ cur3 }}" style="{{ lab3 }}">Confirmación</span>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-top:8px;min-height:44px">
+    <div style="font-size:11px;line-height:14px;font-weight:700;color:#BB222B">{{ label03 }}</div>
+    <div role="group" aria-label="Idioma" style="display:flex;align-items:center;gap:4px">
+      <button type="button" lang="es" aria-pressed="true" aria-label="Español" style="min-width:32px;min-height:44px;border:0;background:none;padding:0;font-size:20px;font-weight:700;color:#000">Es</button>
+      <button type="button" lang="pt" disabled="" aria-label="Português, no disponible en el prototipo" style="min-width:32px;min-height:44px;border:0;background:none;padding:0;font-size:20px;font-weight:700;color:#767676">Pt</button>
+      <button type="button" lang="en" disabled="" aria-label="English, no disponible en el prototipo" style="min-width:32px;min-height:44px;border:0;background:none;padding:0;font-size:20px;font-weight:700;color:#767676">En</button>
+    </div>
+  </div>
+
+  <sc-if value="{{ isOk }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;align-items:center;gap:12px;margin-top:4px">
+    <button type="button" onClick="{{ replay }}" aria-label="Repetir la animación de confirmación" style="flex:none;width:44px;height:44px;border:0;background:none;padding:0"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true" style="display:block"><path d="M14 4h16l10 10v16L30 40H14L4 30V14z" fill="#33AE69" stroke="#000" stroke-width="2"/><path class="{{ drawClass }}" pathLength="1" stroke-dasharray="1 3" d="M13 23l6 6 12-13" stroke="#000" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
+    <h1 style="margin:0;font-size:30px;line-height:36px;font-weight:700">Compra confirmada</h1>
+  </div>
+  <p style="margin:10px 0 0;font-size:14px;line-height:20px;color:#3d3d3d">Enviamos una copia de tus entradas a tu correo. Guárdalas: las necesitas para ingresar.</p>
+
+  <div style="position:relative;height:1px;background:#000;margin:18px -16px 0">
+    <svg width="22" height="22" viewBox="0 0 22 22" style="position:absolute;left:5px;top:-11px" aria-hidden="true"><path d="M11 0V22M0 11H22" stroke="#BB222B" stroke-width="1" fill="none"/></svg>
+    <div style="position:absolute;right:14px;top:-12px;width:20px;height:24px;background:#FFE159"></div>
+  </div>
+
+  <div class="{{ enterClass }}" style="margin-top:20px;border:2px solid #000">
+    <div style="padding:12px 16px;border-bottom:2px solid #000">
+      <div style="font-size:12px;line-height:16px;font-weight:700;color:#5b5b5b">N.º DE RESERVA</div>
+      <div style="font-size:20px;line-height:26px;font-weight:700;letter-spacing:1px">MASP-000000</div>
+      <div style="font-size:12px;line-height:16px;color:#3d3d3d;margin-top:2px">Ejemplo del prototipo. Tienes una entrada por persona: desliza para verlas.</div>
+    </div>
+
+    <div data-car="1" role="region" aria-roledescription="carrusel" aria-label="Tus entradas" style="background:#DEF0FB;border-bottom:2px dashed #000;padding-top:12px">
+      <div data-track="1" onScroll="{{ onScroll }}" tabindex="0" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none">
+        <sc-for list="{{ tickets }}" as="t" hint-placeholder-count="2">
+          <div role="group" aria-roledescription="diapositiva" aria-label="{{ t.aria }}" style="flex:none;width:100%;box-sizing:border-box;scroll-snap-align:center;padding:0 16px 8px;text-align:center">
+            <div style="font-size:18px;line-height:24px;font-weight:700">{{ t.title }}</div>
+            <div style="display:inline-block;margin-top:6px;padding:4px 28px;background:#33AE69;color:#000;font-size:13px;line-height:20px;font-weight:700">Disponible</div>
+            <div style="margin-top:10px;display:flex;justify-content:center">
+              <svg width="184" height="184" viewBox="-6 -6 108 108" role="img" aria-label="{{ t.qrLabel }}" style="background:#fff;border:2px solid #000">
+                <g fill="#000">
+                  <g><rect x="0" y="0" width="26.88" height="26.88"/><rect x="3.84" y="3.84" width="19.2" height="19.2" fill="#fff"/><rect x="7.68" y="7.68" width="11.52" height="11.52"/></g>
+                  <g transform="translate(69.12 0)"><rect x="0" y="0" width="26.88" height="26.88"/><rect x="3.84" y="3.84" width="19.2" height="19.2" fill="#fff"/><rect x="7.68" y="7.68" width="11.52" height="11.52"/></g>
+                  <g transform="translate(0 69.12)"><rect x="0" y="0" width="26.88" height="26.88"/><rect x="3.84" y="3.84" width="19.2" height="19.2" fill="#fff"/><rect x="7.68" y="7.68" width="11.52" height="11.52"/></g>
+                  <path d="{{ t.qrPath }}"/>
+                </g>
+              </svg>
+            </div>
+            <div style="margin-top:8px;font-size:18px;line-height:24px;font-weight:700;letter-spacing:1px">{{ t.code }}</div>
+            <div style="font-size:12px;line-height:16px;color:#3d3d3d;margin-top:2px">{{ t.date }} · Se valida una sola vez en el ingreso.</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:0 8px 8px">
+        <button type="button" disabled="{{ prevOff }}" onClick="{{ prev }}" aria-label="Entrada anterior" style="width:44px;height:44px;border:0;background:none;padding:0">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M14 4h16l10 10v16L30 40H14L4 30V14z" stroke="{{ prevColor }}" stroke-width="2"/><path d="M24 14l-8 8 8 8" stroke="{{ prevColor }}" stroke-width="2.5" stroke-linecap="square"/></svg>
+        </button>
+        <div style="text-align:center">
+          <div aria-live="polite" style="font-size:14px;line-height:20px;font-weight:700">{{ counter }}</div>
+        </div>
+        <button type="button" disabled="{{ nextOff }}" onClick="{{ next }}" aria-label="Entrada siguiente" style="width:44px;height:44px;border:0;background:none;padding:0">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M14 4h16l10 10v16L30 40H14L4 30V14z" stroke="{{ nextColor }}" stroke-width="2"/><path d="M20 14l8 8-8 8" stroke="{{ nextColor }}" stroke-width="2.5" stroke-linecap="square"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div style="padding:6px 16px 4px">
+      <sc-for list="{{ summary }}" as="s" hint-placeholder-count="4">
+        <div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #D9D9D9">
+          <span style="font-size:13px;line-height:20px;color:#000">{{ s.k }}</span>
+          <span style="font-size:13px;line-height:20px;font-weight:700;text-align:right">{{ s.v }}</span>
+        </div>
+      </sc-for>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 10px">
+        <span style="font-size:16px;font-weight:700">Total pagado</span>
+        <span style="font-size:26px;line-height:30px;font-weight:700">{{ totalText }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px">
+    <button type="button" style="height:52px;border:0;background:#BB222B;color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
+      {{ dlLabel }}
+    </button>
+    <button type="button" style="height:52px;border:2px solid #000;background:#fff;color:#000;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px">
+      {{ dlAllLabel }}
+    </button>
+    <button type="button" style="min-height:44px;border:0;background:none;padding:0;color:#BB222B;font-size:14px;font-weight:700;text-decoration:underline;display:flex;align-items:center;justify-content:center;gap:8px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#BB222B" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"/></svg>
+      Agregar al calendario
+    </button>
+  </div>
+
+  <div style="margin-top:24px;border-top:1px solid #000">
+    <h2 style="margin:0"><button type="button" aria-expanded="{{ tOpen }}" onClick="{{ tToggle }}" style="width:100%;min-height:52px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700;color:#000;text-align:left">
+      Antes de tu visita
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="{{ tChev }}"/></svg>
+    </button></h2>
+    <sc-if value="{{ tIsOpen }}" hint-placeholder-val="{{ true }}">
+    <ul style="margin:0 0 14px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{ tips }}" as="t" hint-placeholder-count="4">
+        <li style="display:flex;gap:10px;font-size:14px;line-height:20px">
+          <div style="flex:none;width:10px;height:10px;margin-top:5px;background:{{ t.c }}" aria-hidden="true"></div>
+          <span>{{ t.t }}</span>
+        </li>
+      </sc-for>
+    </ul>
+    </sc-if>
+    <div style="border-top:1px solid #D9D9D9"></div>
+  </div>
+
+  <div style="margin-top:0">
+    <button type="button" aria-expanded="{{ open }}" onClick="{{ toggle }}" style="width:100%;min-height:52px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700;color:#000;text-align:left">
+      Política de cancelación
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="{{ chev }}"/></svg>
+    </button>
+    <sc-if value="{{ isOpen }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:0 0 14px;font-size:14px;line-height:20px;color:#3d3d3d">Puedes cancelar hasta 7 días corridos después de la compra, con al menos 48 horas de anticipación a la visita. Las entradas son válidas solo para el horario seleccionado.</div>
+    </sc-if>
+    <div style="border-top:1px solid #D9D9D9"></div>
+  </div>
+
+  <div style="margin-top:14px;font-size:13px;line-height:18px;color:#5b5b5b">¿Dudas? Escribe a bilheteria@masp.org.br</div>
+
+  <a href="index.html" style="margin-top:14px;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#BB222B;text-decoration:underline">
+    Volver al inicio
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#BB222B" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+  </a>
+  </sc-if>
+
+  <sc-if value="{{ isPending }}" hint-placeholder-val="{{ false }}">
+    <h1 style="margin:16px 0 0;font-size:24px;line-height:30px;font-weight:700">Estamos confirmando tu compra</h1>
+    <div role="status" style="margin-top:16px;padding:14px;border:2px solid #000;background:#DEF0FB">
+      <div style="font-size:17px;line-height:22px;font-weight:700">Recibimos tu pago.</div>
+      <div style="margin-top:2px;font-size:14px;line-height:20px">Estamos generando tus entradas. Suele tardar unos segundos.</div>
+    </div>
+    <div role="progressbar" aria-label="Generando tus entradas" aria-busy="true" style="position:relative;margin-top:16px;height:16px;background:#E6E8EE;border-radius:8px;overflow:hidden"><div class="slide" style="position:absolute;top:0;bottom:0;left:13%;width:30%;background:#BB222B;border-radius:8px"></div></div>
+    <p style="margin:16px 0 0;font-size:14px;line-height:20px">No cierres esta pantalla. Si demora más de 30 segundos, te enviaremos las entradas por correo.</p>
+    <button type="button" disabled="" style="margin-top:28px;width:100%;height:52px;border:0;background:#767676;color:#fff;font-size:16px;font-weight:700">Descargar entradas</button>
+    <div role="status" style="margin-top:8px;text-align:center;font-size:13px;line-height:18px;color:#3d3d3d">Se activará cuando estén listas</div>
+  </sc-if>
+
+  <sc-if value="{{ isNoShow }}" hint-placeholder-val="{{ false }}">
+    <h1 style="margin:16px 0 0;font-size:24px;line-height:30px;font-weight:700">Tu compra está confirmada</h1>
+    <div role="alert" style="margin-top:16px;padding:14px;border:2px solid #000;background:#FFE159">
+      <div style="font-size:17px;line-height:22px;font-weight:700">No pudimos mostrar tus entradas ahora.</div>
+      <div style="margin-top:2px;font-size:14px;line-height:20px">Tu pago está aprobado y no tienes que volver a pagar.</div>
+    </div>
+    <div style="margin-top:20px;border:2px solid #000;padding:10px 14px">
+      <div style="font-size:12px;line-height:16px">N.º DE REFERENCIA (EJEMPLO)</div>
+      <div style="font-size:18px;line-height:24px;font-weight:700">MASP-000000</div>
+    </div>
+    <button type="button" onClick="{{ retry }}" style="margin-top:20px;width:100%;height:52px;border:0;background:#BB222B;color:#fff;font-size:16px;font-weight:700">Reintentar</button>
+    <button type="button" onClick="{{ sendMail }}" style="margin-top:10px;width:100%;height:52px;border:2px solid #000;background:#fff;color:#000;font-size:16px;font-weight:700">Enviar entradas a mi correo</button>
+    <div role="status" style="margin-top:8px;font-size:13px;line-height:18px;font-weight:700">{{ sentText }}</div>
+    <div style="margin-top:12px;font-size:13px;line-height:18px;color:#3d3d3d">Dudas: <a href="mailto:bilheteria@masp.org.br" style="color:#BB222B;font-weight:700;text-decoration:underline">bilheteria@masp.org.br</a></div>
+  </sc-if>
+
+  <sc-if value="{{ isSoldOut }}" hint-placeholder-val="{{ false }}">
+    <h1 style="margin:16px 0 0;font-size:24px;line-height:30px;font-weight:700">No pudimos reservar tus entradas</h1>
+    <div role="alert" style="margin-top:16px;padding:14px;border:2px solid #BB222B;background:#FBE9EA">
+      <div style="font-size:16px;line-height:22px;font-weight:700;color:#8F1A21">{{ soldText }}</div>
+      <div style="margin-top:4px;font-size:14px;line-height:20px">No se te cobrará. Si ves un cargo pendiente, tu banco lo liberará.</div>
+    </div>
+    <div style="margin-top:16px;font-size:14px;line-height:20px">{{ selText }}</div>
+    <a href="entradas.html" style="margin-top:16px;height:52px;display:flex;align-items:center;justify-content:center;background:#BB222B;color:#fff;font-size:16px;font-weight:700;text-decoration:none">Elegir otra fecha</a>
+    <a href="mailto:bilheteria@masp.org.br" style="margin-top:10px;height:52px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:2px solid #000;background:#fff;color:#000;font-size:16px;font-weight:700;text-decoration:none">Contactar a boletería</a>
+    <div style="margin-top:16px;text-align:center;font-size:14px;line-height:20px">{{ suggestText }}</div>
+  </sc-if>
+
+  </div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1720}}'>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = { open:false, tOpen:false, idx:0, run:0, view:'ok', sent:false };
+    // ?vista=pending, noshow, soldout
+    try { const v = new URLSearchParams(location.search).get('vista'); if (['pending','noshow','soldout'].indexOf(v) >= 0) this.state.view = v; } catch (e) {}
+  }
+  qr(seed){
+    const N = 25, m = 3.84; let s = seed * 9301 + 49297, d = '';
+    const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const fin = (x < 8 && y < 8) || (x >= N - 8 && y < 8) || (x < 8 && y >= N - 8);
+      if (!fin && rnd() < 0.5) d += 'M' + (x * m).toFixed(2) + ' ' + (y * m).toFixed(2) + 'h' + m + 'v' + m + 'h-' + m + 'z';
+    }
+    return d;
+  }
+  // Lee la selección y el método guardados. Si no hay, usa el ejemplo (mié 16 dic, 10:30, 1 Adulto y 1 Estudiante, tarjeta).
+  sel(){
+    const P = [['Adulto',7000],['Estudiante',5000],['Niño/a',2000],['Tercera edad',2000]];
+    const DOW = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+    const DOWL = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    const MONS = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+    let d = { date:'2026-12-16', slot:'10:30', q:[1,1,0,0], method:1 };
+    try {
+      const r = JSON.parse(localStorage.getItem('masp-sel') || 'null');
+      if (r && r.ready && Array.isArray(r.q) && r.q.length === 4) d = { date:r.date, slot:r.slot, q:r.q, method: r.method === 0 ? 0 : 1 };
+    } catch (e) {}
+    const p = d.date.split('-').map(Number), dt = new Date(p[0], p[1] - 1, p[2]);
+    let total = 0; const parts = [], people = [];
+    P.forEach((x, i) => { total += x[1] * d.q[i]; if (d.q[i] > 0) parts.push(d.q[i] + ' ' + x[0]); for (let k = 0; k < d.q[i]; k++) people.push(x[0]); });
+    // Fecha sugerida: el día siguiente que no sea lunes ni esté cerrado o agotado (supuesto de diseño).
+    const skip = ['2026-12-19','2026-12-24','2026-12-25','2026-12-31'];
+    const nx = new Date(p[0], p[1] - 1, p[2]);
+    do { nx.setDate(nx.getDate() + 1); } while (nx.getDay() === 1 || skip.indexOf(nx.getFullYear() + '-' + (nx.getMonth() + 1 < 10 ? '0' : '') + (nx.getMonth() + 1) + '-' + (nx.getDate() < 10 ? '0' : '') + nx.getDate()) >= 0);
+    const dow = DOWL[dt.getDay()];
+    return {
+      people,
+      dateText: dow.charAt(0).toUpperCase() + dow.slice(1) + ' ' + p[2] + ' ' + MONS[p[1] - 1] + ' ' + p[0],
+      dateShort: DOW[dt.getDay()] + ' ' + p[2] + ' ' + MONS[p[1] - 1] + ' ' + p[0],
+      dayName: dow + ' ' + p[2],
+      suggest: DOWL[nx.getDay()] + ' ' + nx.getDate(),
+      slot: d.slot, tickets: parts.join(' · '), method: d.method,
+      total: '$' + String(total).replace(/\B(?=(\d{3})+(?!\d))/g, '.'),
+      n: people.length
+    };
+  }
+  carousel(){
+    const S = this.sel();
+    const T = S.people.map(t => ({ type: t }));
+    const n = T.length, idx = this.state.idx;
+    const go = (i) => (ev) => {
+      const root = ev && ev.currentTarget && ev.currentTarget.closest ? ev.currentTarget.closest('[data-car]') : null;
+      const tr = root ? root.querySelector('[data-track]') : null;
+      if (tr) { try { tr.scrollTo({ left: i * tr.clientWidth, behavior: 'smooth' }); } catch (e) { tr.scrollLeft = i * tr.clientWidth; } }
+      this.setState({ idx: i });
+    };
+    return {
+      tickets: T.map((t, i) => ({
+        title: 'Entrada ' + (i + 1) + ' · ' + t.type,
+        aria: 'Entrada ' + (i + 1) + ' de ' + n + ', ' + t.type,
+        qrLabel: 'Código QR de ejemplo de la entrada ' + (i + 1) + ', ' + t.type,
+        code: 'MASP-000000-' + (i + 1),
+        date: S.dateShort,
+        qrPath: this.qr(i + 3)
+      })),
+      counter: 'Entrada ' + (idx + 1) + ' de ' + n + ' · ' + T[idx].type,
+      dots: T.map((t, i) => ({ style: 'width:10px;height:10px;border:2px solid #000;box-sizing:border-box;background:' + (i === idx ? '#BB222B' : '#fff') })),
+      prevOff: idx === 0, nextOff: idx === n - 1,
+      prevColor: idx === 0 ? '#9A9A9A' : '#000', nextColor: idx === n - 1 ? '#9A9A9A' : '#000',
+      prev: (ev) => go(Math.max(0, idx - 1))(ev),
+      next: (ev) => go(Math.min(n - 1, idx + 1))(ev),
+      onScroll: (ev) => {
+        const tr = ev.target;
+        if (!tr || !tr.clientWidth) return;
+        const i = Math.max(0, Math.min(n - 1, Math.round(tr.scrollLeft / tr.clientWidth)));
+        if (i !== this.state.idx) this.setState({ idx: i });
+      },
+      dlLabel: 'Descargar entrada ' + (idx + 1)
+    };
+  }
+  renderVals() {
+    const open = this.state.open;
+    const v = this.state.view;
+    const early = v === 'noshow' || v === 'soldout';
+    const views = [['ok','Compra confirmada'],['pending','Pago recibido'],['noshow','No se muestran'],['soldout','Sin cupo']];
+    const S = this.sel();
+    return {
+      totalText: S.total,
+      dlAllLabel: 'Descargar todas (' + S.n + ')',
+      soldText: 'Las últimas entradas del ' + S.dayName + ' se agotaron mientras pagabas.',
+      selText: 'Tu selección: ' + S.tickets,
+      suggestText: 'Te sugerimos ' + S.suggest + ', con cupo disponible.',
+      isOk: v === 'ok', isPending: v === 'pending', isNoShow: v === 'noshow', isSoldOut: v === 'soldout',
+      stepText: early ? 'Paso 2 de 3' : 'Paso 3 de 3',
+      seg3: early ? '#D9D9D9' : '#BB222B',
+      lab2: early ? 'flex:1;font-weight:700;color:#000' : 'flex:1',
+      lab3: early ? 'flex:1' : 'flex:1;font-weight:700;color:#000',
+      cur2: early ? 'step' : 'false', cur3: early ? 'false' : 'step',
+      label03: early ? '' : '03 -',
+      retry: () => this.setState(s => ({ view:'ok', sent:false, run: s.run + 1 })),
+      sendMail: () => this.setState({ sent:true }),
+      sentText: this.state.sent ? 'Listo: te enviamos las entradas a tu correo (simulado).' : '',
+      scenarios: views.map(x => { const on = v === x[0]; return {
+        label: x[1], on: on ? 'true' : 'false',
+        style: 'min-height:44px;padding:0 12px;border:2px solid #000;background:' + (on ? '#000' : '#fff') + ';color:' + (on ? '#fff' : '#000') + ';font-size:13px;font-weight:700',
+        pick: () => this.setState(s => ({ view:x[0], sent:false, idx:0, run: s.run + 1 }))
+      }; }),
+      summary: [
+        {k:'Fecha de visita', v: S.dateText},
+        {k:'Horario', v: S.slot + ' (válido solo en este horario)'},
+        {k:'Entradas', v: S.tickets},
+        {k:'Lugar', v:'Av. Paulista 1578, São Paulo'},
+        {k:'Pago', v: S.method === 0 ? 'Pix' : 'Tarjeta terminada en 0000'}
+      ],
+      tips: [
+        {c:'#BB222B', t:'Presenta tu código QR y un documento con foto en la entrada.'},
+        {c:'#FFE159', t:'Ingreso hasta 1 hora antes del cierre del museo.'},
+        {c:'#33AE69', t:'Algunos contenidos pueden no ser adecuados para todo público. Recomendación: 12 años.'},
+        {c:'#000', t:'Estudiantes, docentes y personas de 65 años o más: lleva tu credencial.'}
+      ],
+      drawClass: this.state.run % 2 ? 'draw-b' : 'draw-a',
+      enterClass: this.state.run % 2 ? 'enter-b' : 'enter-a',
+      replay: () => this.setState(s => ({ run: s.run + 1 })),
+      open: open ? 'true' : 'false',
+      isOpen: open,
+      chev: open ? 'M5 15l7-7 7 7' : 'M5 9l7 7 7-7',
+      toggle: () => this.setState(s => ({ open: !s.open })),
+      tOpen: this.state.tOpen ? 'true' : 'false',
+      tIsOpen: this.state.tOpen,
+      tChev: this.state.tOpen ? 'M5 15l7-7 7 7' : 'M5 9l7 7 7-7',
+      tToggle: () => this.setState(s => ({ tOpen: !s.tOpen })),
+      ...this.carousel()
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Estados difíciles del flujo de compra</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/site.css">
+<script src="vendor/morphdom.min.js"></script>
+<script src="js/dc-lite.js"></script>
+</head>
+<body class="wide">
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.pg{font-family:Inter,system-ui,sans-serif;color:#000;background:#fff;padding:40px 48px 56px}
+.pg h1{margin:0;font-size:36px;line-height:44px}
+.pg h2{margin:0;font-size:26px;line-height:32px}
+.pg h3{margin:0;font-size:17px;line-height:22px}
+.pg h4{margin:0;font-size:20px;line-height:26px}
+.row{display:flex;gap:40px;margin-top:20px;align-items:flex-start}
+.col{width:390px;flex:none}
+.tag{display:inline-block;background:#000;color:#fff;font-size:12px;line-height:16px;font-weight:700;padding:3px 8px;margin-bottom:8px}
+.frame{width:390px;height:470px;border:2px solid #000;background:#fff;overflow:hidden;padding:12px 16px;margin-top:10px}
+.segs{display:flex;gap:4px}
+.seg{flex:1;height:4px;background:#D9D9D9}
+.seg.on{background:#BB222B}
+.stepl{font-size:12px;line-height:16px;color:#5b5b5b;margin-top:4px;display:flex;gap:4px;text-align:center}
+.stepl>*{flex:1}
+.alert-e{border:2px solid #BB222B;background:#FBE9EA;padding:10px 12px;font-size:13px;line-height:18px;color:#000;margin-top:12px}
+.alert-w{border:2px solid #000;background:#FFE159;padding:10px 12px;font-size:13px;line-height:18px;color:#000;margin-top:12px}
+.alert-i{border:2px solid #000;background:#DEF0FB;padding:10px 12px;font-size:13px;line-height:18px;color:#000;margin-top:12px}
+.alert-e strong{color:#8F1A21}
+.btnp{display:block;width:100%;height:48px;border:0;background:#BB222B;color:#fff;font:700 15px Inter,system-ui,sans-serif;margin-top:10px}
+.btno{display:block;width:100%;height:48px;border:2px solid #000;background:#fff;color:#000;font:700 15px Inter,system-ui,sans-serif;margin-top:10px}
+.btnd{display:block;width:100%;height:48px;border:0;background:#767676;color:#fff;font:700 15px Inter,system-ui,sans-serif;margin-top:10px}
+.btnp:focus-visible,.btno:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #000;outline-offset:2px}
+.lab{display:block;font-size:12px;line-height:16px;font-weight:700;margin-top:10px}
+.inp{display:block;width:100%;height:44px;border:2px solid #000;padding:0 10px;font:400 15px Inter,system-ui,sans-serif;background:#fff;margin-top:3px}
+.inp.err{border-color:#BB222B;background:#FBE9EA}
+.et{font-size:12px;line-height:16px;font-weight:700;color:#8F1A21;margin-top:3px;display:flex;gap:4px;align-items:flex-start}
+.hint{font-size:12px;line-height:16px;color:#3d3d3d;text-align:center;margin-top:6px}
+.chip{flex:1;min-width:0;min-height:56px;border:2px solid #000;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:13px;padding:2px 0}
+.chip b{font-size:16px;line-height:20px}
+.chip.off{background:#EDEDED;border-color:#9A9A9A;color:#5b5b5b;text-decoration:line-through}
+.note{background:#F4F4F4;padding:12px 14px;margin-top:10px;font-size:13px;line-height:18px;color:#262626}
+.note dt{font-weight:700;margin-top:6px;font-size:12px;line-height:16px;color:#5b5b5b;letter-spacing:.3px}
+.note dt:first-child{margin-top:0}
+.note dd{margin:0}
+.sk{background:#E3E3E3;height:14px}
+.frame.tall{height:auto;overflow:visible;padding-bottom:16px}
+.nav{display:flex;justify-content:space-between;font-size:14px;line-height:20px;color:#3d3d3d;margin-bottom:8px}
+.nav b{color:#5b5b5b}
+.h5{margin:14px 0 0;font-size:16px;line-height:22px;font-weight:700}
+.tk{display:flex;align-items:center;gap:8px;padding:10px 16px;margin:0 -16px;border-bottom:1px solid #D9D9D9}
+.tk.sel{background:#DEF0FB}
+.tk .nm{flex:1;min-width:0}
+.tk .nm b{display:block;font-size:15px;line-height:20px}
+.tk .nm span{font-size:12px;line-height:16px;color:#5b5b5b}
+.q{display:flex;align-items:center;gap:6px;flex:none}
+.q i{min-width:18px;text-align:center;font:700 16px Inter,system-ui,sans-serif;font-style:normal}
+.oct{width:44px;height:44px;border:0;background:none;padding:0;display:block}
+.oct:focus-visible{outline:3px solid #000;outline-offset:2px}
+.foot{border-top:2px solid #000;margin:12px -16px 0;padding:10px 16px 0}
+.foot .tot{display:flex;justify-content:space-between;align-items:flex-end}
+.chip.sel{background:#DEF0FB}
+.sl{display:flex;justify-content:space-between;align-items:center;min-height:48px;border:2px solid #000;background:#fff;padding:0 12px;margin-top:8px;font-size:17px;line-height:22px;font-weight:700}
+.sl span{font-size:13px;line-height:18px;font-weight:600;color:#3d3d3d}
+.sl.sel{background:#DEF0FB;border-width:3px}
+.sl.low span{color:#8F1A21}
+.sl.off{background:#EDEDED;border-color:#9A9A9A;color:#5b5b5b;text-decoration:line-through}
+.sl.off span{color:#5b5b5b}
+</style>
+</helmet>
+<div class="pg" style="width:1360px;font-family:Inter,system-ui,sans-serif">
+
+<div style="font-size:11px;line-height:14px;font-weight:700;color:#BB222B">ANOTACIONES PARA HAND OFF</div>
+<h1>Estados difíciles · compra de entradas</h1>
+<p style="margin:8px 0 0;font-size:15px;line-height:22px;color:#3d3d3d;max-width:900px">Diez casos que rompen el happy path, cuatro en el paso 1 y tres en cada uno de los otros. Cada tarjeta indica qué lo dispara, qué ve el usuario, qué puede hacer y qué debe implementar el desarrollo. Textos y reglas de cobro son supuestos de diseño, por validar con el MASP. Las miniaturas omiten el selector de idioma y la decoración de las pantallas reales.</p>
+
+
+<section aria-labelledby="h-live" style="margin-top:28px;border:2px solid #000;padding:16px 20px;max-width:900px;background:#DEF0FB">
+<h2 id="h-live" style="font-size:20px;line-height:26px">Probar estados en vivo</h2>
+<p style="margin:6px 0 0;font-size:14px;line-height:20px">Estos estados funcionan en el prototipo. Los demás, de abajo, son maquetas de referencia.</p>
+<p style="margin:12px 0 0;font-size:13px;line-height:18px;font-weight:700">Paso 2 · Pago</p>
+<ul style="margin:4px 0 0;padding-left:20px;font-size:15px;line-height:28px">
+<li><a href="pago.html?estado=card">Datos de tarjeta (probar errores en los campos)</a></li>
+<li><a href="pago.html?estado=declined">El banco rechaza el pago</a></li>
+<li><a href="pago.html?estado=timeout">El banco no responde</a></li>
+<li><a href="pago.html?estado=error">Error de pago</a></li>
+<li><a href="pago.html?estado=offline">Sin conexión</a></li>
+<li><a href="pago.html?estado=warning">Quedan 2 minutos</a></li>
+<li><a href="pago.html?estado=expired">Reserva expirada</a></li>
+<li><a href="pago.html?estado=loading">Cargando</a></li>
+</ul>
+<p style="margin:12px 0 0;font-size:13px;line-height:18px;font-weight:700">Paso 3 · Confirmación</p>
+<ul style="margin:4px 0 0;padding-left:20px;font-size:15px;line-height:28px">
+<li><a href="confirmacion.html?vista=pending">Pago recibido, entradas pendientes</a></li>
+<li><a href="confirmacion.html?vista=noshow">No se pueden mostrar las entradas</a></li>
+<li><a href="confirmacion.html?vista=soldout">No quedan entradas al confirmar</a></li>
+</ul>
+<p style="margin:12px 0 0"><a href="index.html" style="font-weight:700">Volver al inicio del prototipo</a></p>
+</section>
+
+<!-- ============ PASO 1 ============ -->
+<section aria-labelledby="h-p1" style="margin-top:36px;border-top:2px solid #000;padding-top:18px">
+<h2 id="h-p1">Paso 1 · Entradas</h2>
+<div class="row">
+
+  <div class="col">
+    <span class="tag">E1</span>
+    <h3>Fechas agotadas</h3>
+    <div class="frame tall">
+      <div class="nav"><span>← Volver</span><b>Paso 1 de 3</b></div>
+      <div class="segs"><div class="seg on"></div><div class="seg"></div><div class="seg"></div></div>
+      <div class="stepl"><b style="color:#000">Entradas</b><span>Pago</span><span>Confirmación</span></div>
+      <h4 style="margin-top:10px">Entradas</h4>
+      <h5 class="h5">1. Fecha de visita</h5>
+      <div style="font-size:13px;line-height:18px;color:#3d3d3d">Elige el día en que visitarás el museo.</div>
+      <div style="display:flex;gap:6px;margin-top:10px">
+        <div class="chip">Mié<b>16</b>&nbsp;</div>
+        <div class="chip">Jue<b>17</b>&nbsp;</div>
+        <div class="chip off">Vie<b>18</b>Agotado</div>
+        <div class="chip off">Sáb<b>19</b>Agotado</div>
+        <div class="chip">Dom<b>20</b>&nbsp;</div>
+      </div>
+      <div role="status" class="alert-w"><strong>Viernes 18 y sábado 19 están agotados.</strong> Elige otra fecha para continuar.</div>
+      <div style="font-size:12px;line-height:16px;color:#3d3d3d;margin-top:8px">Lunes cerrado. Ingreso hasta 1 hora antes del cierre.</div>
+      <h5 class="h5" style="margin-top:16px">2. Horario</h5>
+      <div style="font-size:13px;line-height:18px;color:#5b5b5b;margin-top:2px">Elige una fecha para ver los horarios.</div>
+      <h5 class="h5" style="margin-top:16px">3. Entradas</h5>
+      <div style="font-size:12px;line-height:16px;color:#3d3d3d">Máximo 9 entradas por cuenta por día.</div>
+      <div class="tk" style="margin-top:6px"><div class="nm"><b>Adulto · $7.000</b><span>Personas entre 18 y 64 años</span></div><div class="q"><button type="button" disabled class="oct" aria-label="Quitar adulto"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" fill="#fff" stroke="#9A9A9A" stroke-width="2.5"/><path d="M14 22h16" stroke="#9A9A9A" stroke-width="3.5"/></svg></button><i>0</i><button type="button" class="oct" aria-label="Agregar adulto"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" fill="#fff" stroke="#000" stroke-width="2.5"/><path d="M14 22h16M22 14v16" stroke="#000" stroke-width="3.5"/></svg></button></div></div>
+      <div class="tk"><div class="nm"><b>Estudiante · $5.000</b><span>Con credencial vigente</span></div><div class="q"><button type="button" disabled class="oct" aria-label="Quitar estudiante"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" fill="#fff" stroke="#9A9A9A" stroke-width="2.5"/><path d="M14 22h16" stroke="#9A9A9A" stroke-width="3.5"/></svg></button><i>0</i><button type="button" class="oct" aria-label="Agregar estudiante"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" fill="#fff" stroke="#000" stroke-width="2.5"/><path d="M14 22h16M22 14v16" stroke="#000" stroke-width="3.5"/></svg></button></div></div>
+      <div class="tk"><div class="nm"><b>Niño/a · $2.000</b><span>Menores de 10 años</span></div><div class="q"><button type="button" disabled class="oct" aria-label="Quitar niño o niña"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" fill="#fff" stroke="#9A9A9A" stroke-width="2.5"/><path d="M14 22h16" stroke="#9A9A9A" stroke-width="3.5"/></svg></button><i>0</i><button type="button" class="oct" aria-label="Agregar niño o niña"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" fill="#fff" stroke="#000" stroke-width="2.5"/><path d="M14 22h16M22 14v16" stroke="#000" stroke-width="3.5"/></svg></button></div></div>
+      <div class="tk"><div class="nm"><b>Tercera edad · $2.000</b><span>Personas de 65 años o más</span></div><div class="q"><button type="button" disabled class="oct" aria-label="Quitar tercera edad"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" fill="#fff" stroke="#9A9A9A" stroke-width="2.5"/><path d="M14 22h16" stroke="#9A9A9A" stroke-width="3.5"/></svg></button><i>0</i><button type="button" class="oct" aria-label="Agregar tercera edad"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" fill="#fff" stroke="#000" stroke-width="2.5"/><path d="M14 22h16M22 14v16" stroke="#000" stroke-width="3.5"/></svg></button></div></div>
+      <div class="foot">
+        <div class="tot"><div><b style="font-size:16px;line-height:22px">Total</b><div style="font-size:12px;line-height:16px;color:#5b5b5b">0 entradas</div></div><b style="font-size:26px;line-height:32px">$0</b></div>
+        <button type="button" class="btnd" disabled>Continuar al pago (0)</button>
+        <div class="hint">Elige al menos 1 entrada para pagar.</div>
+      </div>
+    </div>
+    <dl class="note">
+      <dt>DISPARADOR</dt><dd>El cupo de una fecha llega a 0, ya sea al abrir la pantalla o mientras el usuario elige.</dd>
+      <dt>ACCIÓN</dt><dd>Mostrar la fecha como agotada y explicar qué hacer. El usuario puede elegir otra fecha sin perder lo ya seleccionado.</dd>
+      <dt>HAND OFF</dt><dd>Chip deshabilitado con texto "Agotado" y tachado (no solo color). El aviso (role="status") es propuesta nueva sobre tu diseño. El botón de pago sigue deshabilitado con 0 entradas.</dd>
+    </dl>
+  </div>
+
+  <div class="col">
+    <span class="tag">E2</span>
+    <h3>Tope de 9 entradas por cuenta al día</h3>
+    <div class="frame tall">
+      <div class="nav"><span>← Volver</span><b>Paso 1 de 3</b></div>
+      <div class="segs"><div class="seg on"></div><div class="seg"></div><div class="seg"></div></div>
+      <div class="stepl"><b style="color:#000">Entradas</b><span>Pago</span><span>Confirmación</span></div>
+      <h4 style="margin-top:10px">Entradas</h4>
+      <h5 class="h5">1. Fecha de visita</h5>
+      <div style="display:flex;gap:6px;margin-top:10px">
+        <div class="chip sel">Mié<b>16</b>&nbsp;</div>
+        <div class="chip">Jue<b>17</b>&nbsp;</div>
+        <div class="chip">Vie<b>18</b>&nbsp;</div>
+        <div class="chip">Sáb<b>19</b>&nbsp;</div>
+        <div class="chip">Dom<b>20</b>&nbsp;</div>
+      </div>
+      <h5 class="h5" style="margin-top:16px">2. Horario</h5>
+      <div class="sl sel" role="radio" aria-checked="true" aria-label="10:30, quedan 295">10:30<span>Restantes 295</span></div>
+      <h5 class="h5" style="margin-top:16px">3. Entradas</h5>
+      <div role="status" class="alert-i" style="margin-top:8px"><strong>Máximo 9 entradas por cuenta por día.</strong> Ya compraste 3 para el miércoles 16, así que puedes sumar hasta 6 más.</div>
+      <div class="tk sel" style="margin-top:8px"><div class="nm"><b>Adulto · $7.000</b><span>Personas entre 18 y 64 años</span></div><div class="q"><button type="button" class="oct" aria-label="Quitar adulto"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" fill="#fff" stroke="#000" stroke-width="2.5"/><path d="M14 22h16" stroke="#000" stroke-width="3.5"/></svg></button><i>6</i><button type="button" disabled class="oct" aria-label="Agregar adulto, límite de 9 por cuenta alcanzado"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" fill="#fff" stroke="#9A9A9A" stroke-width="2.5"/><path d="M14 22h16M22 14v16" stroke="#9A9A9A" stroke-width="3.5"/></svg></button></div></div>
+      <div class="tk"><div class="nm"><b>Estudiante · $5.000</b><span>Con credencial vigente</span></div><div class="q"><button type="button" disabled class="oct" aria-label="Quitar estudiante"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" fill="#fff" stroke="#9A9A9A" stroke-width="2.5"/><path d="M14 22h16" stroke="#9A9A9A" stroke-width="3.5"/></svg></button><i>0</i><button type="button" disabled class="oct" aria-label="Agregar estudiante, límite alcanzado"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" fill="#fff" stroke="#9A9A9A" stroke-width="2.5"/><path d="M14 22h16M22 14v16" stroke="#9A9A9A" stroke-width="3.5"/></svg></button></div></div>
+      <div class="tk"><div class="nm"><b>Niño/a · $2.000</b><span>Menores de 10 años</span></div><div class="q"><button type="button" disabled class="oct" aria-label="Quitar niño o niña"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" fill="#fff" stroke="#9A9A9A" stroke-width="2.5"/><path d="M14 22h16" stroke="#9A9A9A" stroke-width="3.5"/></svg></button><i>0</i><button type="button" disabled class="oct" aria-label="Agregar niño o niña, límite alcanzado"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" fill="#fff" stroke="#9A9A9A" stroke-width="2.5"/><path d="M14 22h16M22 14v16" stroke="#9A9A9A" stroke-width="3.5"/></svg></button></div></div>
+      <div class="tk"><div class="nm"><b>Tercera edad · $2.000</b><span>Personas de 65 años o más</span></div><div class="q"><button type="button" disabled class="oct" aria-label="Quitar tercera edad"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" fill="#fff" stroke="#9A9A9A" stroke-width="2.5"/><path d="M14 22h16" stroke="#9A9A9A" stroke-width="3.5"/></svg></button><i>0</i><button type="button" disabled class="oct" aria-label="Agregar tercera edad, límite alcanzado"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" fill="#fff" stroke="#9A9A9A" stroke-width="2.5"/><path d="M14 22h16M22 14v16" stroke="#9A9A9A" stroke-width="3.5"/></svg></button></div></div>
+      <div class="foot">
+        <div class="tot"><div><b style="font-size:16px;line-height:22px">Total</b><div style="font-size:12px;line-height:16px;color:#5b5b5b">6 entradas (más 3 ya compradas hoy)</div></div><b style="font-size:26px;line-height:32px">$42.000</b></div>
+        <button type="button" class="btnp">Continuar al pago (6)</button>
+      </div>
+    </div>
+    <dl class="note">
+      <dt>DISPARADOR</dt><dd>Entradas ya compradas el mismo día + selección actual = 9.</dd>
+      <dt>ACCIÓN</dt><dd>Bloquear todos los "+" (no solo el de Adulto) y explicar el cálculo junto a la lista. Permitir cambiar de fecha.</dd>
+      <dt>HAND OFF</dt><dd>Total y botón cuentan solo lo de esta compra (6 × $7.000 = $42.000). Las 3 previas se informan aparte. Validar en servidor, no solo en pantalla. Botón "+" con aria-label que diga el motivo. Supuesto: el usuario tiene sesión o historial (por validar).</dd>
+    </dl>
+  </div>
+
+  <div class="col">
+    <span class="tag">E3</span>
+    <h3>No carga la disponibilidad</h3>
+    <div class="frame">
+      <div class="segs"><div class="seg on"></div><div class="seg"></div><div class="seg"></div></div>
+      <div class="stepl"><b style="color:#000">Entradas</b><span>Pago</span><span>Confirmación</span></div>
+      <h4 style="margin-top:10px">Entradas</h4>
+      <div role="alert" class="alert-e"><strong>No pudimos cargar las fechas y los precios.</strong> Revisa tu conexión e inténtalo de nuevo. No se hizo ningún cambio en tu compra.</div>
+      <button type="button" class="btnp">Reintentar</button>
+      <div style="margin-top:16px" aria-hidden="true">
+        <div class="sk" style="width:40%"></div>
+        <div style="display:flex;gap:6px;margin-top:10px"><div class="sk" style="flex:1;height:56px"></div><div class="sk" style="flex:1;height:56px"></div><div class="sk" style="flex:1;height:56px"></div><div class="sk" style="flex:1;height:56px"></div><div class="sk" style="flex:1;height:56px"></div></div>
+        <div class="sk" style="width:70%;margin-top:14px"></div>
+        <div class="sk" style="width:55%;margin-top:8px"></div>
+      </div>
+      <p style="margin:14px 0 0;font-size:13px;line-height:18px;color:#3d3d3d">¿Sigue fallando? Escribe a <a href="#boleteria" style="color:#BB222B;font-weight:700">bilheteria@masp.org.br</a></p>
+    </div>
+    <dl class="note">
+      <dt>DISPARADOR</dt><dd>Falla la API de disponibilidad o no hay red.</dd>
+      <dt>ACCIÓN</dt><dd>"Reintentar" vuelve a pedir datos sin perder lo ya elegido.</dd>
+      <dt>HAND OFF</dt><dd>Un solo mensaje, con role="alert". El skeleton queda estático y oculto a lectores. Definir tiempo de espera máximo (ej. 10 s).</dd>
+    </dl>
+  </div>
+
+</div>
+<div class="row">
+
+  <div class="col">
+    <span class="tag">E4</span>
+    <h3>Horario agotado mientras eliges</h3>
+    <div class="frame tall">
+      <div class="nav"><span>← Volver</span><b>Paso 1 de 3</b></div>
+      <div class="segs"><div class="seg on"></div><div class="seg"></div><div class="seg"></div></div>
+      <div class="stepl"><b style="color:#000">Entradas</b><span>Pago</span><span>Confirmación</span></div>
+      <h4 style="margin-top:10px">Entradas</h4>
+      <h5 class="h5">1. Fecha de visita</h5>
+      <div style="display:flex;gap:6px;margin-top:10px">
+        <div class="chip sel">Mié<b>16</b>&nbsp;</div>
+        <div class="chip">Jue<b>17</b>&nbsp;</div>
+        <div class="chip">Vie<b>18</b>&nbsp;</div>
+        <div class="chip off">Sáb<b>19</b>Agotado</div>
+        <div class="chip">Dom<b>20</b>&nbsp;</div>
+      </div>
+      <h5 class="h5" style="margin-top:16px">2. Horario</h5>
+      <div role="status" class="alert-w" style="margin-top:8px"><strong>El horario de las 10:30 se agotó mientras elegías.</strong> Elige otro horario para continuar. Tus entradas siguen seleccionadas.</div>
+      <div role="radiogroup" aria-label="Horario de ingreso">
+        <div class="sl off" role="radio" aria-checked="false" aria-disabled="true" aria-label="10:00, agotado">10:00<span>Agotado</span></div>
+        <div class="sl off" role="radio" aria-checked="false" aria-disabled="true" aria-label="10:30, agotado">10:30<span>Agotado</span></div>
+        <div class="sl low" role="radio" aria-checked="false" aria-label="11:00, quedan 4">11:00<span>Quedan 4</span></div>
+        <div class="sl" role="radio" aria-checked="false" aria-label="11:30, quedan 120">11:30<span>Restantes 120</span></div>
+      </div>
+      <div style="min-height:44px;display:flex;align-items:center;font-size:14px;line-height:20px;font-weight:700;color:#BB222B;text-decoration:underline">Ver todos los horarios (15)</div>
+      <h5 class="h5" style="margin-top:8px">3. Entradas</h5>
+      <div class="tk sel" style="margin-top:8px"><div class="nm"><b>Adulto · $7.000</b><span>Personas entre 18 y 64 años</span></div><div class="q"><button type="button" class="oct" aria-label="Quitar adulto"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" fill="#fff" stroke="#000" stroke-width="2.5"/><path d="M14 22h16" stroke="#000" stroke-width="3.5"/></svg></button><i>2</i><button type="button" class="oct" aria-label="Agregar adulto"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><polygon points="13,2 31,2 42,13 42,31 31,42 13,42 2,31 2,13" fill="#fff" stroke="#000" stroke-width="2.5"/><path d="M14 22h16M22 14v16" stroke="#000" stroke-width="3.5"/></svg></button></div></div>
+      <div class="foot">
+        <div class="tot"><div><b style="font-size:16px;line-height:22px">Total</b><div style="font-size:12px;line-height:16px;color:#5b5b5b">2 entradas</div></div><b style="font-size:26px;line-height:32px">$14.000</b></div>
+        <button type="button" class="btnd" disabled>Continuar al pago (2)</button>
+        <div class="hint">Elige un horario para pagar.</div>
+      </div>
+    </div>
+    <dl class="note">
+      <dt>DISPARADOR</dt><dd>El cupo del horario elegido llega a 0 mientras el usuario completa la selección, o se abre la pantalla con ese horario ya agotado.</dd>
+      <dt>ACCIÓN</dt><dd>Quitar la selección del horario, avisar cuál se agotó y mantener fecha y entradas. Si se agotan todos los horarios del día, avisar y proponer otra fecha.</dd>
+      <dt>HAND OFF</dt><dd>Horario agotado: deshabilitado, tachado y con el texto "Agotado" (no solo color). Aviso con role="status". El botón de pago sigue deshabilitado hasta elegir horario. Validar el cupo del horario otra vez en servidor al pasar al pago. Cantidades de "Restantes" y "Quedan N" (umbral bajo 30) son ejemplos, no datos reales.</dd>
+    </dl>
+  </div>
+
+</div>
+</section>
+
+<!-- ============ PASO 2 ============ -->
+<section aria-labelledby="h-p2" style="margin-top:44px;border-top:2px solid #000;padding-top:18px">
+<h2 id="h-p2">Paso 2 · Pago</h2>
+<div class="row">
+
+  <div class="col">
+    <span class="tag">P1</span>
+    <h3>Datos de tarjeta inválidos</h3>
+    <div class="frame">
+      <div class="segs"><div class="seg on"></div><div class="seg on"></div><div class="seg"></div></div>
+      <div class="stepl"><span>Entradas</span><b style="color:#000">Pago</b><span>Confirmación</span></div>
+      <div role="alert" class="alert-e" style="margin-top:10px">
+        <strong>Revisa 2 datos para continuar</strong>
+        <ul style="margin:4px 0 0;padding-left:18px">
+          <li><a href="#p1-num" style="color:#8F1A21;font-weight:700">Número de tarjeta</a></li>
+          <li><a href="#p1-cvv" style="color:#8F1A21;font-weight:700">Código de seguridad</a></li>
+        </ul>
+      </div>
+      <label class="lab" for="p1-num">Número de tarjeta</label>
+      <input id="p1-num" class="inp err" type="text" inputmode="numeric" autocomplete="cc-number" value="4111 1111 11" aria-invalid="true" aria-describedby="p1-num-e">
+      <div id="p1-num-e" class="et"><span aria-hidden="true">✕</span><span>Faltan dígitos. El número tiene 16.</span></div>
+      <div style="display:flex;gap:12px">
+        <div style="flex:1"><label class="lab" for="p1-exp">Vencimiento</label><input id="p1-exp" class="inp" type="text" inputmode="numeric" autocomplete="cc-exp" value="08/29"></div>
+        <div style="flex:1"><label class="lab" for="p1-cvv">Código de seguridad</label><input id="p1-cvv" class="inp err" type="text" inputmode="numeric" autocomplete="cc-csc" value="12" aria-invalid="true" aria-describedby="p1-cvv-e"><div id="p1-cvv-e" class="et"><span aria-hidden="true">✕</span><span>Debe tener 3 dígitos.</span></div></div>
+      </div>
+    </div>
+    <dl class="note">
+      <dt>DISPARADOR</dt><dd>El usuario pulsa "Pagar" con campos incompletos o mal formados.</dd>
+      <dt>ACCIÓN</dt><dd>Resumen arriba con enlaces a cada campo, y error junto al campo.</dd>
+      <dt>HAND OFF</dt><dd>aria-invalid y aria-describedby. Ícono ✕ más texto (no solo rojo). autocomplete cc-number, cc-exp, cc-csc. Foco al resumen.</dd>
+    </dl>
+  </div>
+
+  <div class="col">
+    <span class="tag">P2</span>
+    <h3>El banco rechaza el pago</h3>
+    <div class="frame">
+      <div class="segs"><div class="seg on"></div><div class="seg on"></div><div class="seg"></div></div>
+      <div class="stepl"><span>Entradas</span><b style="color:#000">Pago</b><span>Confirmación</span></div>
+      <h4 style="margin-top:10px">Pago</h4>
+      <div role="alert" class="alert-e"><strong>Tu banco rechazó el pago.</strong> No se hizo ningún cobro. Puede ser por fondos insuficientes o por un límite de la tarjeta.</div>
+      <div style="margin-top:12px;border:2px solid #000;padding:10px 12px;font-size:14px;line-height:20px"><span style="color:#5b5b5b;font-size:12px;display:block;line-height:16px">MÉTODO USADO</span>Tarjeta terminada en 0000</div>
+      <button type="button" class="btnp" style="margin-top:14px">Probar con otra tarjeta</button>
+      <button type="button" class="btno">Elegir otro método de pago</button>
+      <div class="hint">Tus entradas siguen reservadas por 6 minutos.</div>
+    </div>
+    <dl class="note">
+      <dt>DISPARADOR</dt><dd>La pasarela devuelve rechazo (fondos, límite, bloqueo).</dd>
+      <dt>ACCIÓN</dt><dd>Dos salidas claras. La reserva y los datos del resumen se mantienen.</dd>
+      <dt>HAND OFF</dt><dd>No mostrar el código técnico del banco. Mensaje sin culpar. Registrar el intento. Avisar si el tiempo de reserva está por vencer y permitir extenderlo.</dd>
+    </dl>
+  </div>
+
+  <div class="col">
+    <span class="tag">P3</span>
+    <h3>El banco no responde</h3>
+    <div class="frame">
+      <div class="segs"><div class="seg on"></div><div class="seg on"></div><div class="seg"></div></div>
+      <div class="stepl"><span>Entradas</span><b style="color:#000">Pago</b><span>Confirmación</span></div>
+      <h4 style="margin-top:10px">Estamos verificando tu pago</h4>
+      <div role="status" class="alert-w"><strong>No recibimos respuesta del banco.</strong> No vuelvas a pagar. Si el cobro se realizó, te enviaremos tus entradas por correo.</div>
+      <div style="margin-top:12px;border:2px solid #000;padding:10px 12px;font-size:14px;line-height:20px"><span style="color:#5b5b5b;font-size:12px;display:block;line-height:16px">N.º DE REFERENCIA (EJEMPLO)</span><b>MASP-000000</b></div>
+      <button type="button" class="btnp" style="margin-top:14px">Revisar estado de mi compra</button>
+      <button type="button" class="btno">Volver al inicio</button>
+      <div class="hint">Puede tardar hasta 15 minutos.</div>
+    </div>
+    <dl class="note">
+      <dt>DISPARADOR</dt><dd>Tiempo de espera agotado, o se abandona la verificación 3D Secure.</dd>
+      <dt>ACCIÓN</dt><dd>Evitar el doble cobro: el botón de pago desaparece y se ofrece consultar el estado.</dd>
+      <dt>HAND OFF</dt><dd>Clave de idempotencia por intento. Consultar el estado al recargar o volver. El plazo "15 minutos" es supuesto.</dd>
+    </dl>
+  </div>
+
+</div>
+</section>
+
+<!-- ============ PASO 3 ============ -->
+<section aria-labelledby="h-p3" style="margin-top:44px;border-top:2px solid #000;padding-top:18px">
+<h2 id="h-p3">Paso 3 · Confirmación</h2>
+<div class="row">
+
+  <div class="col">
+    <span class="tag">C1</span>
+    <h3>Pago recibido, entradas pendientes</h3>
+    <div class="frame">
+      <div class="segs"><div class="seg on"></div><div class="seg on"></div><div class="seg on"></div></div>
+      <div class="stepl"><span>Entradas</span><span>Pago</span><b style="color:#000">Confirmación</b></div>
+      <h4 style="margin-top:10px">Estamos confirmando tu compra</h4>
+      <div role="status" class="alert-i"><strong>Recibimos tu pago.</strong> Estamos generando tus entradas. Suele tardar unos segundos.</div>
+      <div style="position:relative;margin-top:14px;height:16px;border-radius:8px;overflow:hidden;background:#E6E8EE" role="progressbar" aria-label="Generando tus entradas"><div style="position:absolute;top:0;bottom:0;left:13%;width:30%;border-radius:8px;background:#BB222B"></div></div>
+      <p style="margin:14px 0 0;font-size:13px;line-height:18px;color:#3d3d3d">No cierres esta pantalla. Si demora más de 30 segundos, te enviaremos las entradas por correo.</p>
+      <button type="button" class="btnd" disabled style="margin-top:16px">Descargar entradas</button>
+      <div class="hint">Se activará cuando estén listas.</div>
+    </div>
+    <dl class="note">
+      <dt>DISPARADOR</dt><dd>El pago se aprueba pero la emisión de entradas aún no termina.</dd>
+      <dt>ACCIÓN</dt><dd>Esperar con información. Pasado un umbral, avisar que llegará por correo.</dd>
+      <dt>HAND OFF</dt><dd>Barra indeterminada con texto equivalente, sin depender de la animación. El tramo rojo recorre la barra en 1,2 s con easing lineal (loader) y queda quieto con prefers-reduced-motion. Sondear el estado cada pocos segundos.</dd>
+    </dl>
+  </div>
+
+  <div class="col">
+    <span class="tag">C2</span>
+    <h3>No quedan entradas al confirmar</h3>
+    <div class="frame">
+      <div class="segs"><div class="seg on"></div><div class="seg on"></div><div class="seg"></div></div>
+      <div class="stepl"><span>Entradas</span><b style="color:#000">Pago</b><span>Confirmación</span></div>
+      <h4 style="margin-top:10px">No pudimos reservar tus entradas</h4>
+      <div role="alert" class="alert-e"><strong>Las últimas entradas del miércoles 16 se agotaron mientras pagabas.</strong> No se te cobrará. Si ves un cargo pendiente, tu banco lo liberará.</div>
+      <div style="margin-top:12px;font-size:13px;line-height:18px;color:#3d3d3d">Tu selección: 1 Adulto · 1 Estudiante</div>
+      <button type="button" class="btnp" style="margin-top:12px">Elegir otra fecha</button>
+      <button type="button" class="btno">Contactar a boletería</button>
+      <div class="hint">Te sugerimos jueves 17, con cupo disponible.</div>
+    </div>
+    <dl class="note">
+      <dt>DISPARADOR</dt><dd>El cupo se agota entre la reserva y la confirmación del pago.</dd>
+      <dt>ACCIÓN</dt><dd>Volver al paso 1 con la selección guardada y una fecha alternativa.</dd>
+      <dt>HAND OFF</dt><dd>Anular o no capturar el cobro: política por validar con el MASP. El texto sobre cargos pendientes es supuesto.</dd>
+    </dl>
+  </div>
+
+  <div class="col">
+    <span class="tag">C3</span>
+    <h3>No se pueden mostrar las entradas</h3>
+    <div class="frame">
+      <div class="segs"><div class="seg on"></div><div class="seg on"></div><div class="seg"></div></div>
+      <div class="stepl"><span>Entradas</span><b style="color:#000">Pago</b><span>Confirmación</span></div>
+      <h4 style="margin-top:10px">Tu compra está confirmada</h4>
+      <div role="alert" class="alert-w"><strong>No pudimos mostrar tus entradas ahora.</strong> Tu pago está aprobado y no tienes que volver a pagar.</div>
+      <div style="margin-top:12px;border:2px solid #000;padding:10px 12px;font-size:14px;line-height:20px"><span style="color:#5b5b5b;font-size:12px;display:block;line-height:16px">N.º DE RESERVA (EJEMPLO)</span><b>MASP-000000</b></div>
+      <button type="button" class="btnp" style="margin-top:14px">Reintentar</button>
+      <button type="button" class="btno">Enviar entradas a mi correo</button>
+      <p style="margin:10px 0 0;font-size:13px;line-height:18px;color:#3d3d3d">Dudas: <a href="#boleteria" style="color:#BB222B;font-weight:700">bilheteria@masp.org.br</a></p>
+    </div>
+    <dl class="note">
+      <dt>DISPARADOR</dt><dd>La compra existe, pero falla la carga del QR o de la confirmación.</dd>
+      <dt>ACCIÓN</dt><dd>Tres salidas: reintentar, recibirlas por correo o escribir a boletería.</dd>
+      <dt>HAND OFF</dt><dd>El número de reserva debe mostrarse siempre. Mensaje con role="alert". El envío por correo requiere un servicio de mensajería (supuesto).</dd>
+    </dl>
+  </div>
+
+</div>
+</section>
+
+<section aria-labelledby="h-fa" style="margin-top:44px;border-top:2px solid #000;padding-top:18px;max-width:900px">
+<h2 id="h-fa">Fuera de alcance de este ejercicio</h2>
+<ul style="margin:10px 0 0;padding-left:20px;font-size:15px;line-height:24px;color:#262626">
+  <li>Sesión vencida y recuperación de la selección.</li>
+  <li>Cambio de precio entre pantallas.</li>
+  <li>Doble toque o recarga durante el pago (se resuelve con idempotencia en servidor).</li>
+  <li>Cuenta bloqueada o método no permitido.</li>
+  <li>Teclado en pantalla que tapa el botón de pago.</li>
+</ul>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":3950}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

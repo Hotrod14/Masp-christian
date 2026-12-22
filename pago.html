@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pago</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=390, initial-scale=1">
+<link rel="stylesheet" href="css/site.css">
+<script src="vendor/morphdom.min.js"></script>
+<script src="js/dc-lite.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a,input{font-family:Inter,system-ui,sans-serif}
+button,a{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #000;outline-offset:2px}
+button:disabled{cursor:not-allowed}
+@keyframes sk{0%{opacity:1}50%{opacity:.45}100%{opacity:1}}
+.sk{background:#E3E3E3;animation:sk 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+</style>
+</helmet>
+<div style="width:390px;box-sizing:border-box;background:#fff;font-family:Inter,system-ui,sans-serif;color:#000">
+
+<div class="frame-app" style="position:relative;height:844px;overflow:hidden;display:flex;flex-direction:column">
+
+  <div style="padding:8px 16px 0 8px;display:flex;align-items:center;justify-content:space-between;flex:none">
+    <a href="entradas.html" aria-label="Volver a entradas" style="height:44px;padding:0 8px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#000;text-decoration:none">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+      Volver
+    </a>
+    <div style="font-size:13px;line-height:18px;color:#5b5b5b;font-weight:600">Paso 2 de 3</div>
+  </div>
+
+  <div style="padding:6px 16px 0;flex:none" role="group" aria-label="Progreso de la compra">
+    <div style="display:flex;gap:4px">
+      <div style="flex:1;height:4px;background:#BB222B"></div>
+      <div style="flex:1;height:4px;background:#BB222B"></div>
+      <div style="flex:1;height:4px;background:#D9D9D9"></div>
+    </div>
+    <div style="display:flex;gap:4px;margin-top:4px;font-size:12px;line-height:16px;color:#5b5b5b;text-align:center">
+      <span style="flex:1">Entradas</span><span aria-current="step" style="flex:1;font-weight:700;color:#000">Pago</span><span style="flex:1">Confirmación</span>
+    </div>
+  </div>
+
+  <div style="padding:12px 16px 12px;flex:none">
+    <div style="font-size:11px;font-weight:700;color:#BB222B;line-height:14px">02 -</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:2px">
+      <h1 style="margin:0;font-size:32px;line-height:39px;font-weight:700">Pago</h1>
+      <div role="group" aria-label="Idioma" style="display:flex;align-items:center;gap:4px">
+        <button type="button" lang="es" aria-pressed="true" aria-label="Español" style="min-width:32px;min-height:44px;border:0;background:none;padding:0;font-size:20px;font-weight:700;color:#000">Es</button>
+        <button type="button" lang="pt" disabled="" aria-label="Português, no disponible en el prototipo" style="min-width:32px;min-height:44px;border:0;background:none;padding:0;font-size:20px;font-weight:700;color:#767676">Pt</button>
+        <button type="button" lang="en" disabled="" aria-label="English, no disponible en el prototipo" style="min-width:32px;min-height:44px;border:0;background:none;padding:0;font-size:20px;font-weight:700;color:#767676">En</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:relative;height:1px;background:#000;flex:none">
+    <svg width="22" height="22" viewBox="0 0 22 22" style="position:absolute;left:5px;top:-11px" aria-hidden="true"><path d="M11 0V22M0 11H22" stroke="#BB222B" stroke-width="1" fill="none"/></svg>
+    <div style="position:absolute;right:14px;top:-12px;width:20px;height:24px;background:#FFE159"></div>
+  </div>
+
+  <div style="flex:1;overflow-y:auto;padding:0 16px">
+
+    <sc-if value="{{ isExpired }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:28px 0">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true"><path d="M18 5h20l13 13v20L38 51H18L5 38V18z" stroke="#000" stroke-width="2"/><path d="M28 16v13l8 5" stroke="#BB222B" stroke-width="2.5" stroke-linecap="square"/></svg>
+        <h2 style="margin:14px 0 0;font-size:22px;line-height:28px;font-weight:700">Tu reserva expiró</h2>
+        <p style="margin:8px 0 0;font-size:14px;line-height:20px;color:#3d3d3d">Pasaron 10 minutos sin completar el pago y liberamos tus entradas. Guardamos tu selección: al volver, revisamos si aún hay cupo.</p>
+        <a href="entradas.html" style="margin-top:18px;height:52px;background:#BB222B;color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none">Volver a mis entradas</a>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:28px 0">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true"><path d="M18 5h20l13 13v20L38 51H18L5 38V18z" fill="#33AE69" stroke="#000" stroke-width="2"/><path d="M17 29l8 8 15-17" stroke="#000" stroke-width="3" stroke-linecap="square"/></svg>
+        <h2 style="margin:14px 0 0;font-size:22px;line-height:28px;font-weight:700" role="status">Pago aprobado</h2>
+        <p style="margin:8px 0 0;font-size:14px;line-height:20px;color:#3d3d3d">Ya tenemos tu compra. Toca el botón para ver tus entradas y tu código de reserva.</p>
+        <a href="confirmacion.html" style="margin-top:18px;height:52px;background:#BB222B;color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none">Ver mis entradas</a>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isDeclined }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:22px 0 28px">
+        <div role="alert" style="display:flex;gap:12px;align-items:flex-start;padding:16px;border:2px solid #BB222B;background:#FBE9EA">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="flex:none"><path d="M12 3h16l9 9v16l-9 9H12l-9-9V12z" stroke="#BB222B" stroke-width="2"/><path d="M20 11v13M20 28v2" stroke="#BB222B" stroke-width="2.5" stroke-linecap="square"/></svg>
+          <div>
+            <h2 style="margin:0;font-size:18px;line-height:24px;font-weight:700;color:#8F1A21">Tu banco rechazó el pago</h2>
+            <p style="margin:4px 0 0;font-size:14px;line-height:20px;color:#000">No se hizo ningún cobro. Puede ser por fondos insuficientes o por un límite de la tarjeta.</p>
+          </div>
+        </div>
+        <div style="margin-top:20px;border:2px solid #000;padding:12px 14px">
+          <h3 style="margin:0;font-size:18px;line-height:24px;font-weight:700">Método usado</h3>
+          <div style="margin-top:2px;font-size:13px;line-height:18px;color:#3d3d3d">Tarjeta terminada en 0000</div>
+        </div>
+        <button type="button" onClick="{{ retryCard }}" style="margin-top:28px;width:100%;height:52px;border:0;background:#BB222B;color:#fff;font-size:16px;font-weight:700">Probar con otra tarjeta</button>
+        <div style="margin-top:12px;text-align:center"><button type="button" onClick="{{ otherMethod }}" style="min-height:44px;border:0;background:none;padding:0 8px;font-size:15px;font-weight:700;color:#BB222B;text-decoration:underline">Elegir otro método de pago</button></div>
+        <div role="status" style="margin-top:4px;text-align:center;font-size:13px;line-height:18px;color:#3d3d3d">Tus entradas siguen reservadas por 6 minutos.</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isTimeout }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:22px 0 28px">
+        <div role="alert" style="padding:20px 16px;border:2px solid #000;background:#FFE159">
+          <h2 style="margin:0;font-size:18px;line-height:24px;font-weight:700">No recibimos respuesta del banco.</h2>
+          <p style="margin:8px 0 0;font-size:13px;line-height:18px;color:#000">No vuelvas a pagar. Si el cobro se realizó, te enviaremos tus entradas por correo.</p>
+        </div>
+        <div style="margin-top:20px;border:2px solid #000;padding:10px 14px">
+          <div style="font-size:12px;line-height:16px;color:#000">N.º DE REFERENCIA (EJEMPLO)</div>
+          <div style="font-size:18px;line-height:24px;font-weight:700">MASP-000000</div>
+        </div>
+        <button type="button" onClick="{{ checkStatus }}" style="margin-top:28px;width:100%;height:52px;border:0;background:#BB222B;color:#fff;font-size:16px;font-weight:700">Revisar estado de mi compra</button>
+        <div style="margin-top:12px;text-align:center"><a href="index.html" style="min-height:44px;display:inline-flex;align-items:center;padding:0 8px;font-size:15px;font-weight:700;color:#BB222B;text-decoration:underline">Volver al inicio</a></div>
+        <div style="margin-top:4px;text-align:center;font-size:13px;line-height:18px;color:#3d3d3d">Puede tardar hasta 15 minutos.</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isForm }}" hint-placeholder-val="{{ true }}">
+
+      <sc-if value="{{ showSummary }}" hint-placeholder-val="{{ false }}">
+        <div role="alert" style="margin-top:14px;padding:12px;border:2px solid #BB222B;background:#FBE9EA;font-size:14px;line-height:20px">
+          <div style="font-weight:700;color:#8F1A21">{{ summaryTitle }}</div>
+          <ul style="margin:4px 0 0;padding-left:18px">
+            <sc-for list="{{ errList }}" as="e" hint-placeholder-count="2">
+              <li><a href="{{ e.href }}" style="color:#8F1A21;font-weight:700">{{ e.label }}</a>: {{ e.msg }}</li>
+            </sc-for>
+          </ul>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showOffline }}" hint-placeholder-val="{{ false }}">
+        <div role="alert" style="margin-top:14px;padding:12px;border:2px solid #000;background:#FFE159;font-size:14px;line-height:20px">
+          <div style="font-weight:700">Sin conexión</div>
+          <div style="margin-top:2px">Revisa tu internet. No se hizo ningún cobro. Tus datos siguen aquí.</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
+        <div role="alert" style="margin-top:14px;padding:12px;border:2px solid #BB222B;background:#FBE9EA;font-size:14px;line-height:20px">
+          <div style="font-weight:700;color:#8F1A21">No pudimos procesar tu pago</div>
+          <div style="margin-top:2px;color:#000">Tu tarjeta no fue cobrada. Revisa los datos o prueba con otro método.</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showTimer }}" hint-placeholder-val="{{ true }}">
+        <div role="{{ timerRole }}" style="{{ timerStyle }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span style="flex:1 0 calc(100% - 30px)">{{ timerText }}</span>
+          <button type="button" disabled="{{ extOff }}" onClick="{{ extend }}" style="min-height:44px;padding:0 12px;border:2px solid #000;background:#fff;color:#000;font-size:13px;font-weight:700">{{ extLabel }}</button>
+        </div>
+      </sc-if>
+
+      <div style="margin-top:16px;border:2px solid #000">
+        <h2 style="margin:0;padding:12px 14px;font-size:20px;line-height:26px;font-weight:700;color:#000;border-bottom:1px solid #D9D9D9">Resumen de tu compra</h2>
+        <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:14px" aria-hidden="true">
+            <div class="sk" style="height:14px;width:60%"></div>
+            <div class="sk" style="height:14px;width:80%;margin-top:10px"></div>
+            <div class="sk" style="height:14px;width:40%;margin-top:10px"></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isReady }}" hint-placeholder-val="{{ true }}">
+          <div style="padding:6px 14px">
+            <sc-for list="{{ summary }}" as="s" hint-placeholder-count="2">
+              <div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #D9D9D9">
+                <span style="font-size:13px;line-height:20px;color:#000">{{ s.k }}</span>
+                <span style="font-size:13px;line-height:20px;font-weight:700;text-align:right">{{ s.v }}</span>
+              </div>
+            </sc-for>
+            <div style="display:flex;justify-content:space-between;padding:10px 0 6px">
+              <span style="font-size:13px;line-height:20px;font-weight:700">Total</span>
+              <span style="font-size:13px;line-height:20px;font-weight:700">{{ totalText }}</span>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <h2 style="margin:20px 0 0;font-size:16px;line-height:20px;font-weight:700">Método de pago</h2>
+
+      <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+        <div aria-busy="true" aria-label="Cargando métodos de pago" style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+          <div class="sk" style="height:64px"></div>
+          <div class="sk" style="height:64px"></div>
+          <div class="sk" style="height:64px"></div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isReady }}" hint-placeholder-val="{{ true }}">
+        <div role="radiogroup" aria-label="Método de pago" style="margin-top:10px;display:flex;flex-direction:column;gap:16px">
+          <sc-for list="{{ methods }}" as="m" hint-placeholder-count="3">
+            <div style="display:flex;flex-direction:column;gap:16px">
+            <button type="button" role="radio" aria-checked="{{ m.checked }}" onClick="{{ m.pick }}" style="{{ m.style }}">
+              <span style="{{ m.dot }}" aria-hidden="true"></span>
+              <span style="display:flex;flex-direction:column;align-items:flex-start;text-align:left">
+                <span style="font-size:17px;line-height:22px;font-weight:700">{{ m.name }}</span>
+                <span style="font-size:13px;line-height:18px;color:#3d3d3d">{{ m.sub }}</span>
+              </span>
+            </button>
+            <sc-if value="{{ m.showInfo }}" hint-placeholder-val="{{ false }}">
+              <div id="pix-info" style="padding:14px 14px 20px;background:#DEF0FB;font-size:13px;line-height:18px;color:#000">
+                <h3 style="margin:0 0 6px;font-size:18px;line-height:24px;font-weight:700">Pagar con Pix</h3>
+                <b>Paga al instante con Pix, las 24 horas.</b> Al continuar generamos un código QR y un código para copiar y pegar en la app de tu banco.
+                <div style="margin-top:6px;color:#3d3d3d">Si cancelas, el reembolso vuelve por Pix a la misma cuenta en hasta 48 horas.</div>
+              </div>
+            </sc-if>
+            </div>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ showPix }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:12px;border:2px solid #000;padding:14px">
+            <h3 style="margin:0;font-size:16px;line-height:20px;font-weight:700">Paga con Pix</h3>
+            <ol style="margin:8px 0 0;padding-left:20px;font-size:13px;line-height:19px;color:#262626">
+              <li>Abre la app de tu banco y entra a Pix.</li>
+              <li>Escanea el QR o usa "Pix copia e cola".</li>
+              <li>Confirma el valor y el pago.</li>
+            </ol>
+            <div style="display:flex;justify-content:center;margin-top:14px">
+              <svg width="140" height="140" viewBox="0 0 96 96" role="img" aria-label="Código QR de Pix, de ejemplo" style="background:#fff;border:2px solid #000">
+                <rect width="96" height="96" fill="#fff"/>
+                <g fill="#000">
+                  <rect x="6" y="6" width="26" height="26"/><rect x="64" y="6" width="26" height="26"/><rect x="6" y="64" width="26" height="26"/>
+                  <rect x="11" y="11" width="16" height="16" fill="#fff"/><rect x="69" y="11" width="16" height="16" fill="#fff"/><rect x="11" y="69" width="16" height="16" fill="#fff"/>
+                  <rect x="15" y="15" width="8" height="8"/><rect x="73" y="15" width="8" height="8"/><rect x="15" y="73" width="8" height="8"/>
+                  <rect x="38" y="8" width="6" height="6"/><rect x="50" y="14" width="6" height="6"/><rect x="40" y="24" width="10" height="6"/>
+                  <rect x="38" y="38" width="8" height="8"/><rect x="52" y="40" width="6" height="12"/><rect x="64" y="38" width="10" height="6"/><rect x="80" y="44" width="8" height="8"/>
+                  <rect x="8" y="40" width="10" height="6"/><rect x="22" y="46" width="8" height="8"/><rect x="38" y="56" width="6" height="10"/>
+                  <rect x="50" y="62" width="10" height="6"/><rect x="66" y="58" width="8" height="8"/><rect x="78" y="66" width="10" height="6"/>
+                  <rect x="40" y="76" width="8" height="10"/><rect x="56" y="80" width="6" height="6"/><rect x="68" y="76" width="12" height="8"/>
+                </g>
+              </svg>
+            </div>
+            <div style="margin-top:14px;font-size:12px;line-height:16px;font-weight:700;color:#5b5b5b">PIX COPIA E COLA (EJEMPLO)</div>
+            <div style="margin-top:4px;padding:10px 12px;border:2px solid #000;background:#F4F4F4;font-size:12px;line-height:16px;word-break:break-all;color:#000">00020101021226EJEMPLO-PROTOTIPO-0000000000000</div>
+            <button type="button" onClick="{{ onCopy }}" style="margin-top:10px;width:100%;min-height:48px;border:2px solid #000;background:#fff;color:#000;font-size:15px;font-weight:700">{{ copyLabel }}</button>
+            <div role="status" style="margin-top:12px;font-size:13px;line-height:18px;font-weight:700">Esperando tu pago…</div>
+            <div style="font-size:13px;line-height:18px;color:#3d3d3d">Lo confirmamos en segundos. No cierres esta pantalla. El código vence junto con tu reserva.</div>
+            <button type="button" onClick="{{ onPixOther }}" style="margin-top:10px;min-height:44px;border:0;background:none;padding:0;font-size:14px;font-weight:700;color:#BB222B;text-decoration:underline">Elegir otro método</button>
+            <button type="button" onClick="{{ onPixPaid }}" style="margin-top:8px;display:block;width:100%;min-height:44px;border:2px dashed #5b5b5b;background:#fff;color:#3d3d3d;font-size:12px;font-weight:700">Solo prototipo: simular pago recibido</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showCard }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:14px;display:flex;flex-direction:column;gap:12px">
+            <h3 style="margin:0;font-size:16px;line-height:20px;font-weight:700">Datos de la tarjeta</h3>
+            <div>
+              <label style="display:block;font-size:13px;line-height:18px;font-weight:700">Número de tarjeta
+                <input id="f-num" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" value="{{ num }}" onChange="{{ onNum }}" aria-invalid="{{ numInv }}" aria-describedby="f-num-e" style="{{ numStyle }}">
+              </label>
+              <sc-if value="{{ numErr }}" hint-placeholder-val="{{ false }}"><div id="f-num-e" style="margin-top:3px;font-size:12px;line-height:16px;font-weight:700;color:#8F1A21">✕ {{ numMsg }}</div></sc-if>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <div style="flex:1">
+                <label style="display:block;font-size:13px;line-height:18px;font-weight:700">Vencimiento
+                  <input id="f-exp" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" value="{{ exp }}" onChange="{{ onExp }}" aria-invalid="{{ expInv }}" aria-describedby="f-exp-e" style="{{ expStyle }}">
+                </label>
+                <sc-if value="{{ expErr }}" hint-placeholder-val="{{ false }}"><div id="f-exp-e" style="margin-top:3px;font-size:12px;line-height:16px;font-weight:700;color:#8F1A21">✕ {{ expMsg }}</div></sc-if>
+              </div>
+              <div style="flex:1">
+                <label style="display:block;font-size:13px;line-height:18px;font-weight:700">Código de seguridad
+                  <input id="f-cvv" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="CVV" value="{{ cvv }}" onChange="{{ onCvv }}" aria-invalid="{{ cvvInv }}" aria-describedby="f-cvv-e" style="{{ cvvStyle }}">
+                </label>
+                <sc-if value="{{ cvvErr }}" hint-placeholder-val="{{ false }}"><div id="f-cvv-e" style="margin-top:3px;font-size:12px;line-height:16px;font-weight:700;color:#8F1A21">✕ {{ cvvMsg }}</div></sc-if>
+              </div>
+            </div>
+            <div>
+              <label style="display:block;font-size:13px;line-height:18px;font-weight:700">Nombre en la tarjeta
+                <input id="f-nom" type="text" autocomplete="cc-name" placeholder="Como aparece en la tarjeta" value="{{ nom }}" onChange="{{ onNom }}" aria-invalid="{{ nomInv }}" aria-describedby="f-nom-e" style="{{ nomStyle }}">
+              </label>
+              <sc-if value="{{ nomErr }}" hint-placeholder-val="{{ false }}"><div id="f-nom-e" style="margin-top:3px;font-size:12px;line-height:16px;font-weight:700;color:#8F1A21">✕ {{ nomMsg }}</div></sc-if>
+            </div>
+          </div>
+        </sc-if>
+
+        <button type="button" role="checkbox" aria-checked="{{ accepted }}" onClick="{{ toggleAccept }}" style="margin-top:16px;width:100%;min-height:52px;border:0;background:none;padding:0;display:flex;gap:12px;align-items:flex-start;text-align:left;font-size:13px;line-height:18px;color:#000">
+          <span style="{{ boxStyle }}" aria-hidden="true">{{ tick }}</span>
+          <span style="padding-top:2px">Acepto los términos de compra y la política de cancelación: hasta 7 días después de la compra y con 48 horas de anticipación.</span>
+        </button>
+      </sc-if>
+
+      <div style="height:16px"></div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ isForm }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:none;border-top:1px solid #000;padding:12px 16px 20px;background:#fff">
+      <button type="button" disabled="{{ payOff }}" onClick="{{ pay }}" style="{{ payStyle }}">{{ payLabel }}</button>
+      <div style="margin-top:8px;font-size:13px;line-height:18px;color:#3d3d3d;text-align:center" role="status">{{ payHint }}</div>
+    </div>
+  </sc-if>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = { scenario:'loading', method:null, accepted:false, phase:'idle', num:'', exp:'', cvv:'', nom:'', errs:{}, showErrs:false, ext:0, copied:false };
+    this._t = null;
+    // ?estado=declined, timeout, error, offline, expired, warning, loading, card
+    try {
+      const e = new URLSearchParams(location.search).get('estado');
+      if (e === 'card') { this.state.scenario = 'normal'; this.state.method = 1; }
+      else if (['normal','loading','warning','error','offline','expired','declined','timeout'].indexOf(e) >= 0) this.state.scenario = e;
+    } catch (er) {}
+  }
+  componentDidMount(){ this._t = setTimeout(() => { if (this.state.scenario === 'loading') this.setState({ scenario:'normal' }); }, 1600); }
+  componentWillUnmount(){ if (this._t) clearTimeout(this._t); }
+  validate(){
+    const s = this.state, e = {};
+    if (s.num.replace(/\s/g,'').length !== 16 || /\D/.test(s.num.replace(/\s/g,''))) e.num = s.num.trim() === '' ? 'Escribe el número de tu tarjeta.' : 'Faltan dígitos. El número tiene 16.';
+    if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(s.exp.trim())) e.exp = 'Usa el formato MM/AA.';
+    if (!/^\d{3}$/.test(s.cvv.trim())) e.cvv = 'Debe tener 3 dígitos.';
+    if (s.nom.trim() === '') e.nom = 'Escribe el nombre como aparece en la tarjeta.';
+    return e;
+  }
+  // Lee la selección que dejó Entradas. Si no hay, usa el ejemplo (mié 16 dic, 10:30, 1 Adulto y 1 Estudiante).
+  sel(){
+    const P = [['Adulto',7000],['Estudiante',5000],['Niño/a',2000],['Tercera edad',2000]];
+    const DOWL = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    const MONS = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+    let d = { date:'2026-12-16', slot:'10:30', q:[1,1,0,0] };
+    try {
+      const r = JSON.parse(localStorage.getItem('masp-sel') || 'null');
+      if (r && r.ready && Array.isArray(r.q) && r.q.length === 4) d = { date:r.date, slot:r.slot, q:r.q };
+    } catch (e) {}
+    const p = d.date.split('-').map(Number), dow = DOWL[new Date(p[0], p[1] - 1, p[2]).getDay()];
+    let total = 0; const parts = [];
+    P.forEach((x, i) => { total += x[1] * d.q[i]; if (d.q[i] > 0) parts.push(d.q[i] + ' ' + x[0]); });
+    return {
+      dateText: dow.charAt(0).toUpperCase() + dow.slice(1) + ' ' + p[2] + ' ' + MONS[p[1] - 1] + ' ' + p[0],
+      slot: d.slot, tickets: parts.join(' · '),
+      total: '$' + String(total).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+    };
+  }
+  // Deja anotado el método con que se pagó, para el resumen de Confirmación.
+  remember(method){
+    try { const r = JSON.parse(localStorage.getItem('masp-sel') || 'null') || {}; r.method = method; localStorage.setItem('masp-sel', JSON.stringify(r)); } catch (e) {}
+  }
+  renderVals() {
+    const s = this.state;
+    const sc = s.scenario;
+    const sel = this.sel();
+    const isExpired = sc === 'expired';
+    const isDone = s.phase === 'done' && !isExpired;
+    const isDeclined = sc === 'declined' && !isDone;
+    const isTimeout = sc === 'timeout' && !isDone;
+    const isForm = !isExpired && !isDone && !isDeclined && !isTimeout;
+    const isLoading = sc === 'loading';
+    const isReady = !isLoading;
+    const names = [
+      {n:'Pix', sub:'Pago inmediato con QR o código'},
+      {n:'Tarjeta de crédito o débito', sub:'Visa, Mastercard y otras'}
+    ];
+    const methods = names.map((m, i) => {
+      const on = s.method === i;
+      return {
+        name:m.n, sub:m.sub, checked: on ? 'true' : 'false',
+        showInfo: i === 0 && s.method === 0 && s.phase !== 'pix',
+        style:'width:100%;min-height:64px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:10px 14px;background:' + (on ? '#DEF0FB' : '#fff') + ';border:2px solid #000;color:#000',
+        dot:'flex:none;width:24px;height:24px;border-radius:50%;box-sizing:border-box;border:2px solid #000;background:' + (on ? 'radial-gradient(#BB222B 0 50%, #fff 56%)' : '#fff'),
+        pick: () => { this.setState({ method: i }); if (i === 0 || i === 1) setTimeout(() => { const el = document.getElementById(i === 1 ? 'f-num' : 'pix-info'); if (el && el.scrollIntoView) el.scrollIntoView({ block:'center' }); }, 60); }
+      };
+    });
+    const offline = sc === 'offline';
+    const processing = s.phase === 'processing';
+    const ready = s.method !== null && s.accepted && !offline && !processing && isReady && s.phase !== 'pix';
+    let hint = '';
+    if (s.phase === 'pix') hint = 'Confirmaremos tu pago apenas el banco lo informe.';
+    else if (processing) hint = 'No cierres esta pantalla.';
+    else if (offline) hint = 'Vuelve a intentar cuando tengas conexión.';
+    else if (s.method === null) hint = 'Elige un método de pago para continuar.';
+    else if (!s.accepted) hint = 'Acepta los términos para continuar.';
+    const labels = [['normal','Normal'],['loading','Cargando'],['warning','Quedan 2 min'],['error','Error de pago'],['offline','Sin conexión'],['expired','Reserva expirada'],['declined','Banco rechaza'],['timeout','Banco no responde'],['card','Campos de tarjeta']];
+    const scenarios = labels.map(l => {
+      const on = l[0] !== 'card' && sc === l[0];
+      return {
+        label:l[1], on: on ? 'true' : 'false',
+        style:'min-height:44px;padding:0 12px;border:2px solid #000;background:' + (on ? '#000' : '#fff') + ';color:' + (on ? '#fff' : '#000') + ';font-size:13px;font-weight:700',
+        pick: () => {
+          if (this._t) clearTimeout(this._t);
+          if (l[0] === 'card') {
+            this.setState({ scenario:'normal', method:1, phase:'idle', errs:{}, showErrs:false });
+            setTimeout(() => { const el = document.getElementById('f-num'); if (el && el.scrollIntoView) el.scrollIntoView({ block:'center' }); }, 80);
+            return;
+          }
+          this.setState({ scenario:l[0], phase:'idle', errs:{}, showErrs:false });
+        }
+      };
+    });
+    const e = s.showErrs ? s.errs : {};
+    const fields = [['num','f-num','Número de tarjeta'],['exp','f-exp','Vencimiento'],['cvv','f-cvv','Código de seguridad'],['nom','f-nom','Nombre en la tarjeta']];
+    const errList = fields.filter(f => e[f[0]]).map(f => ({ href:'#' + f[1], label:f[2], msg:e[f[0]] }));
+    const fstyle = (k) => 'display:block;width:100%;box-sizing:border-box;height:48px;margin-top:4px;padding:0 12px;font-size:16px;border:2px solid ' + (e[k] ? '#BB222B' : '#000') + ';background:' + (e[k] ? '#FBE9EA' : '#fff') + ';color:#000';
+    const warn = sc === 'warning';
+    const timerText = warn ? 'Te quedan 2 minutos para completar el pago.' : ('Tus entradas están reservadas por 10 minutos.' + (s.ext > 0 ? ' Extendiste ' + s.ext + (s.ext === 1 ? ' vez.' : ' veces.') : ''));
+    return {
+      isExpired, isDone, isForm, isLoading, isReady, methods, scenarios, isDeclined, isTimeout,
+      retryCard: () => this.setState({ scenario:'normal', method:1, phase:'idle', errs:{}, showErrs:false }),
+      otherMethod: () => this.setState({ scenario:'normal', method:null, phase:'idle', errs:{}, showErrs:false }),
+      checkStatus: () => { this.remember(this.state.method === 0 ? 0 : 1); this.setState({ phase:'done' }); },
+      showOffline: offline, showError: sc === 'error', showTimer: sc === 'normal' || sc === 'loading' || warn,
+      timerRole: warn ? 'alert' : 'status',
+      timerStyle: 'margin-top:14px;padding:10px 12px;font-size:13px;line-height:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;' + (warn ? 'background:#FFE159;border:2px solid #000' : 'background:#DEF0FB'),
+      timerText,
+      extLabel: s.ext >= 2 ? 'Máximo de extensiones' : 'Extender 10 minutos',
+      extOff: s.ext >= 2,
+      extend: () => this.setState(st => ({ ext: Math.min(2, st.ext + 1), scenario: st.scenario === 'warning' ? 'normal' : st.scenario })),
+      showCard: s.method === 1,
+      showPixInfo: s.method === 0 && s.phase !== 'pix',
+      showPix: s.method === 0 && s.phase === 'pix',
+      copyLabel: s.copied ? 'Código copiado ✓' : 'Copiar código Pix',
+      onCopy: () => { try { if (navigator.clipboard) navigator.clipboard.writeText('00020101021226EJEMPLO-PROTOTIPO-0000000000000'); } catch (err) {} this.setState({ copied:true }); },
+      onPixOther: () => this.setState({ phase:'idle', copied:false }),
+      onPixPaid: () => { this.remember(0); this.setState({ phase:'done' }); },
+      showSummary: errList.length > 0,
+      summaryTitle: errList.length === 1 ? 'Revisa 1 dato para continuar' : 'Revisa ' + errList.length + ' datos para continuar',
+      errList,
+      num: s.num, exp: s.exp, cvv: s.cvv, nom: s.nom,
+      onNum: (ev) => this.setState({ num: ev.target.value }),
+      onExp: (ev) => this.setState({ exp: ev.target.value }),
+      onCvv: (ev) => this.setState({ cvv: ev.target.value }),
+      onNom: (ev) => this.setState({ nom: ev.target.value }),
+      numErr: !!e.num, numMsg: e.num || '', numInv: e.num ? 'true' : 'false', numStyle: fstyle('num'),
+      expErr: !!e.exp, expMsg: e.exp || '', expInv: e.exp ? 'true' : 'false', expStyle: fstyle('exp'),
+      cvvErr: !!e.cvv, cvvMsg: e.cvv || '', cvvInv: e.cvv ? 'true' : 'false', cvvStyle: fstyle('cvv'),
+      nomErr: !!e.nom, nomMsg: e.nom || '', nomInv: e.nom ? 'true' : 'false', nomStyle: fstyle('nom'),
+      totalText: sel.total,
+      summary: [
+        {k:'Fecha de visita', v: sel.dateText},
+        {k:'Horario', v: sel.slot},
+        {k:'Entradas', v: sel.tickets}
+      ],
+      accepted: s.accepted ? 'true' : 'false',
+      boxStyle:'flex:none;width:24px;height:24px;box-sizing:border-box;border:2px solid #000;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;background:' + (s.accepted ? '#BB222B' : '#fff') + ';color:#fff',
+      tick: s.accepted ? '✓' : '',
+      toggleAccept: () => this.setState(st => ({ accepted: !st.accepted })),
+      payOff: !ready,
+      payStyle:'width:100%;height:52px;border:0;background:' + (ready ? '#BB222B' : '#767676') + ';color:#fff;font-size:16px;font-weight:700',
+      payLabel: processing ? 'Procesando pago…' : (s.phase === 'pix' ? 'Esperando tu pago…' : (s.method === 0 ? 'Generar código Pix' : 'Pagar ' + sel.total)),
+      payHint: hint,
+      pay: () => {
+        if (this.state.method === 0) { this.setState({ phase:'pix', copied:false, errs:{}, showErrs:false }); return; }
+        if (this.state.method === 1) {
+          const errs = this.validate();
+          if (Object.keys(errs).length > 0) { this.setState({ errs, showErrs:true }); return; }
+        }
+        this.setState({ phase:'processing', errs:{}, showErrs:false });
+        setTimeout(() => {
+          if (this.state.scenario === 'error') this.setState({ phase:'idle' });
+          else { this.remember(1); this.setState({ phase:'done' }); }
+        }, 1200);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

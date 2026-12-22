@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Compra de entradas</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=390, initial-scale=1">
+<link rel="stylesheet" href="css/site.css">
+<script src="vendor/morphdom.min.js"></script>
+<script src="js/dc-lite.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:Inter,system-ui,sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid #000;outline-offset:2px}
+.pay:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 5px #000}
+button:disabled{cursor:not-allowed}
+/* Microinteracciones (0,3 s). El estilo final es siempre el del elemento. */
+.chk{animation:chkIn .2s ease-out backwards}
+.unfold-a{animation:unfoldA .3s ease-out .2s backwards}
+.unfold-b{animation:unfoldB .3s ease-out .2s backwards}
+.pay-ready{animation:payIn .3s ease-out}
+.pay-ready .pay-arrow{animation:arrow .3s ease-out}
+@keyframes chkIn{from{opacity:0;transform:scale(.2)}}
+@keyframes unfoldA{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(-10px)}to{clip-path:inset(0 0 0 0)}}
+@keyframes unfoldB{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(-10px)}to{clip-path:inset(0 0 0 0)}}
+@keyframes payIn{0%{background-color:#EDEDED;box-shadow:0 0 0 0 rgba(187,34,43,.6);transform:scale(1)}50%{background-color:#BB222B;transform:scale(1.03)}100%{box-shadow:0 0 0 12px rgba(187,34,43,0);transform:scale(1)}}
+@keyframes arrow{0%,100%{transform:translateX(0)}55%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){.chk,.unfold-a,.unfold-b,.pay-ready,.pay-ready .pay-arrow{animation:none}}
+</style>
+</helmet>
+<div data-root="1" style="position:relative;width:390px;height:844px;overflow:hidden;background:#fff;font-family:Inter,system-ui,sans-serif;color:#000;display:flex;flex-direction:column">
+
+  <div style="padding:8px 16px 0 8px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between">
+    <a href="index.html" aria-label="Volver" style="height:44px;border:0;background:none;padding:0 8px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#000;text-decoration:none">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"></path></svg>
+      Volver
+    </a>
+    <div style="font-size:13px;line-height:18px;color:#5b5b5b;font-weight:600">Paso 1 de 3</div>
+  </div>
+
+  <div style="padding:6px 16px 0;box-sizing:border-box" aria-label="Progreso de la compra" role="group">
+    <div style="display:flex;gap:4px">
+      <div style="flex:1;height:4px;background:#BB222B"></div>
+      <div style="flex:1;height:4px;background:#D9D9D9"></div>
+      <div style="flex:1;height:4px;background:#D9D9D9"></div>
+    </div>
+    <div style="display:flex;gap:4px;margin-top:4px;font-size:12px;line-height:16px;color:#5b5b5b;text-align:center">
+      <span aria-current="step" style="flex:1;font-weight:700;color:#000">Entradas</span><span style="flex:1">Pago</span><span style="flex:1">Confirmación</span>
+    </div>
+  </div>
+
+  <div style="padding:12px 16px 12px;box-sizing:border-box">
+    <div style="font-size:11px;font-weight:700;color:#BB222B;line-height:14px">01 -</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:2px">
+      <h1 style="margin:0;font-size:32px;line-height:39px;font-weight:700;color:#000">Entradas</h1>
+      <div role="group" aria-label="Idioma" style="display:flex;align-items:center;gap:4px;font-size:20px;line-height:24px;font-weight:700">
+        <button type="button" lang="es" aria-pressed="true" aria-label="Español" style="min-width:32px;min-height:44px;border:0;background:none;padding:0;font-size:20px;font-weight:700;color:#000">Es</button>
+        <button type="button" lang="pt" disabled="" aria-label="Português, no disponible en el prototipo" style="min-width:32px;min-height:44px;border:0;background:none;padding:0;font-size:20px;font-weight:700;color:#767676">Pt</button>
+        <button type="button" lang="en" disabled="" aria-label="English, no disponible en el prototipo" style="min-width:32px;min-height:44px;border:0;background:none;padding:0;font-size:20px;font-weight:700;color:#767676">En</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:relative;height:1px;background:#000;flex:none">
+    <svg width="22" height="22" viewBox="0 0 22 22" style="position:absolute;left:5px;top:-11px" aria-hidden="true"><path d="M11 0V22M0 11H22" stroke="#BB222B" stroke-width="1" fill="none"></path></svg>
+    <div style="position:absolute;right:14px;top:-12px;width:20px;height:24px;background:#FFE159"></div>
+  </div>
+
+  <div style="flex:1;overflow-y:auto;padding:0 16px;box-sizing:border-box">
+
+    <div style="position:relative;padding:16px 0 14px;border-bottom:1px solid #D9D9D9">
+      <h2 style="margin:0;font-size:16px;line-height:20px;font-weight:700">1. Fecha de visita</h2>
+      <div style="display:flex;align-items:center;gap:6px;font-size:13px;line-height:18px;color:#5b5b5b;margin-top:2px">
+        <sc-if value="{{ otherDate }}" hint-placeholder-val="{{ false }}"><span class="chk" aria-hidden="true" style="flex:none;width:18px;height:18px;box-sizing:border-box;border:2px solid #000;background:#33AE69;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6l3 3 5-6" stroke="#000" stroke-width="2" stroke-linecap="square"></path></svg></span></sc-if>
+        <span aria-live="polite">{{ dateHint }}</span>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <sc-for list="{{ dates }}" as="d" hint-placeholder-count="5">
+          <button type="button" aria-pressed="{{ d.pressed }}" disabled="{{ d.off }}" aria-label="{{ d.label }}" onClick="{{ d.pick }}" style="{{ d.style }}">
+            <sc-if value="{{ d.on }}" hint-placeholder-val="{{ false }}"><span class="chk" aria-hidden="true" style="position:absolute;top:-9px;right:-6px;width:20px;height:20px;box-sizing:border-box;border:2px solid #000;background:#33AE69;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6l3 3 5-6" stroke="#000" stroke-width="2" stroke-linecap="square"></path></svg></span></sc-if>
+            <span style="font-size:12px;line-height:14px">{{ d.dow }}</span>
+            <span style="font-size:18px;line-height:22px;font-weight:700">{{ d.day }}</span>
+            <span style="font-size:10px;line-height:12px;font-weight:600">{{ d.tag }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <button type="button" aria-expanded="{{ calOpen }}" onClick="{{ toggleCal }}" style="margin-top:6px;min-height:44px;border:0;background:none;padding:0;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#BB222B;text-decoration:underline">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#BB222B" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"></path></svg>
+        {{ calToggleLabel }}
+      </button>
+      <sc-if value="{{ calShow }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:4px;border:2px solid #000;padding:10px 8px 8px">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <button type="button" disabled="{{ prevMonthOff }}" onClick="{{ prevMonth }}" aria-label="Mes anterior" style="width:44px;height:44px;border:1px solid #D9D9D9;background:#fff;padding:0;font-size:18px;font-weight:700;color:#000">&lsaquo;</button>
+            <div aria-live="polite" style="font-size:16px;line-height:22px;font-weight:700">{{ monthLabel }}</div>
+            <button type="button" disabled="{{ nextMonthOff }}" onClick="{{ nextMonth }}" aria-label="Mes siguiente" style="width:44px;height:44px;border:1px solid #D9D9D9;background:#fff;padding:0;font-size:18px;font-weight:700;color:#000">&rsaquo;</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);margin-top:8px;text-align:center;font-size:12px;line-height:16px;font-weight:700" aria-hidden="true">
+            <span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:4px">
+            <sc-for list="{{ cells }}" as="c" hint-placeholder-count="35">
+              <button type="button" disabled="{{ c.off }}" aria-hidden="{{ c.hidden }}" aria-label="{{ c.aria }}" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.day }}</button>
+            </sc-for>
+          </div>
+          <div style="margin-top:8px;font-size:12px;line-height:16px;color:#3d3d3d">Días tachados: museo cerrado, sin entradas o fecha pasada.</div>
+        </div>
+      </sc-if>
+      <div style="font-size:13px;line-height:18px;color:#5b5b5b;margin-top:6px">Lunes cerrado. Ingreso hasta 1 hora antes del cierre.</div>
+      <div aria-hidden="true" style="position:absolute;right:-2px;bottom:-13px;width:27px;height:26px;background:#33AE69;pointer-events:none"></div>
+    </div>
+
+    <div style="padding:16px 0 14px;border-bottom:1px solid #D9D9D9">
+      <h2 style="margin:0;font-size:16px;line-height:20px;font-weight:700">2. Horario</h2>
+      <sc-if value="{{ noDate }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:13px;line-height:18px;color:#5b5b5b;margin-top:2px">Elige una fecha para ver los horarios.</div>
+      </sc-if>
+      <sc-if value="{{ hasDate }}" hint-placeholder-val="{{ true }}">
+        <div style="font-size:13px;line-height:18px;color:#5b5b5b;margin-top:2px">Tu entrada es válida solo para el horario que elijas.</div>
+        <div class="{{ unfoldClass }}" role="radiogroup" aria-label="Horario de ingreso" style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{ slots }}" as="s" hint-placeholder-count="6">
+            <button type="button" role="radio" aria-checked="{{ s.checked }}" disabled="{{ s.off }}" aria-label="{{ s.aria }}" onClick="{{ s.pick }}" style="{{ s.style }}">
+              <span style="font-size:17px;line-height:22px;font-weight:700">{{ s.time }}</span>
+              <span style="{{ s.noteStyle }}">{{ s.note }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <button type="button" aria-expanded="{{ slotsAll }}" onClick="{{ toggleSlots }}" style="margin-top:6px;min-height:44px;border:0;background:none;padding:0;font-size:14px;font-weight:700;color:#BB222B;text-decoration:underline">{{ slotsToggleLabel }}</button>
+      </sc-if>
+    </div>
+
+    <div style="padding:16px 0 0">
+      <h2 style="margin:0;font-size:16px;line-height:20px;font-weight:700">3. Entradas</h2>
+      <div style="display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;line-height:18px;color:#5b5b5b">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#5b5b5b" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.5"></circle><path d="M8 7v4M8 4.75v.5"></path></svg>
+        <span>Máximo 9 entradas por cuenta por día. <b aria-live="polite" style="color:#000">{{ countText }}</b></span>
+      </div>
+    </div>
+
+    <sc-if value="{{ atMax }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="margin-top:10px;padding:10px 12px;background:#FFE159;font-size:13px;line-height:18px;font-weight:600">Llegaste al máximo de 9 entradas por día. Para comprar más, elige otra fecha.</div>
+    </sc-if>
+
+    <sc-for list="{{ items }}" as="it" hint-placeholder-count="4">
+      <div style="{{ it.bandStyle }}">
+      <div style="{{ it.rowStyle }}">
+        <div style="flex:1;min-width:0">
+          <div style="font-size:16px;line-height:20px;font-weight:700;color:#000">{{ it.name }}</div>
+          <div style="font-size:16px;line-height:22px;font-weight:700;color:#000">{{ it.priceText }}</div>
+          <div style="font-size:13px;line-height:18px;color:#5b5b5b;margin-top:2px">{{ it.desc }}</div>
+        </div>
+        <div role="group" aria-label="{{ it.groupLabel }}" style="display:flex;align-items:center;gap:2px;flex:none">
+          <button type="button" disabled="{{ it.decOff }}" aria-label="{{ it.decLabel }}" onClick="{{ it.dec }}" style="width:44px;height:44px;border:0;background:none;padding:0;position:relative">
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M14 4h16l10 10v16L30 40H14L4 30V14z" stroke="{{ it.decColor }}" stroke-width="2"></path><path d="M14 22h16" stroke="{{ it.decColor }}" stroke-width="2.5" stroke-linecap="square"></path></svg>
+          </button>
+          <div aria-live="polite" style="min-width:24px;overflow:hidden;text-align:center;font-size:20px;line-height:24px;font-weight:700;color:#000"><span data-qty="1" style="display:block">{{ it.qty }}</span></div>
+          <button type="button" disabled="{{ it.incOff }}" aria-label="{{ it.incLabel }}" onClick="{{ it.inc }}" style="width:44px;height:44px;border:0;background:none;padding:0">
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M14 4h16l10 10v16L30 40H14L4 30V14z" stroke="{{ it.incColor }}" stroke-width="2"></path><path d="M14 22h16M22 14v16" stroke="{{ it.incColor }}" stroke-width="2.5" stroke-linecap="square"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div style="height:1px;background:#D9D9D9"></div>
+      </div>
+    </sc-for>
+    <div style="display:flex;gap:6px;margin-top:12px;font-size:13px;line-height:18px;color:#3d3d3d">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#3d3d3d" stroke-width="1.5" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="8" cy="8" r="6.5"></circle><path d="M8 7v4M8 4.75v.5"></path></svg>
+      <span>Para tarifas Estudiante, Niño/a y Tercera edad se pedirá comprobante en el ingreso.</span>
+    </div>
+    <div style="height:12px"></div>
+  </div>
+
+  <div style="position:relative;flex:none;border-top:1px solid #000;padding:12px 16px 20px;box-sizing:border-box;background:#fff">
+    <div aria-hidden="true" style="position:absolute;left:6px;top:-24px;width:19px;height:23px;background:#FFE159;pointer-events:none"></div>
+    <svg width="22" height="22" viewBox="0 0 22 22" style="position:absolute;right:7px;top:-11px;pointer-events:none" aria-hidden="true"><path d="M11 0V22M0 11H22" stroke="#BB222B" stroke-width="1" fill="none"></path></svg>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:10px">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="font-size:16px;line-height:20px;font-weight:700">Total</div>
+          <div data-ticket-icon="1" aria-hidden="true" style="position:relative;width:28px;height:20px">
+            <svg width="28" height="20" viewBox="0 0 28 20" style="display:block"><path d="M1 1h26v6a3 3 0 0 0 0 6v6H1v-6a3 3 0 0 0 0-6z" fill="{{ ticketFill }}" stroke="#000" stroke-width="2"></path><path d="M19 4v2M19 9v2M19 14v2" stroke="#000" stroke-width="1.5"></path></svg>
+            <sc-if value="{{ hasTickets }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-9px;right:-11px;min-width:18px;height:18px;padding:0 3px;box-sizing:border-box;background:#BB222B;color:#fff;font-size:12px;line-height:18px;font-weight:700;text-align:center">{{ count }}</span></sc-if>
+          </div>
+        </div>
+        <div style="font-size:13px;line-height:18px;color:#5b5b5b" aria-live="polite">{{ summaryText }}</div>
+      </div>
+      <div style="font-size:28px;line-height:32px;font-weight:700" aria-live="polite">{{ totalText }}</div>
+    </div>
+    <div style="margin:-2px 0 8px;font-size:12px;line-height:16px;color:#3d3d3d">Al continuar, reservamos tus entradas por 10 minutos.</div>
+    <sc-if value="{{ canPay }}" hint-placeholder-val="{{ true }}">
+      <a href="pago.html" class="pay pay-ready" style="width:100%;height:52px;box-sizing:border-box;border:0;background:#BB222B;color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none">{{ payLabel }}
+        <svg class="pay-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
+      </a>
+    </sc-if>
+    <sc-if value="{{ cannotPay }}" hint-placeholder-val="{{ false }}">
+      <button type="button" class="pay" disabled="" style="width:100%;height:52px;border:0;background:#767676;color:#fff;font-size:16px;font-weight:700">Continuar al pago</button>
+      <div style="margin-top:8px;font-size:13px;line-height:18px;color:#3d3d3d;text-align:center" role="status">{{ missingText }}</div>
+    </sc-if>
+  </div>
+
+  <div data-fly="1" aria-hidden="true" style="position:absolute;left:0;top:0;width:28px;height:20px;opacity:0;pointer-events:none;z-index:5">
+    <svg width="28" height="20" viewBox="0 0 28 20" style="display:block"><path d="M1 1h26v6a3 3 0 0 0 0 6v6H1v-6a3 3 0 0 0 0-6z" fill="#FFE159" stroke="#000" stroke-width="2"></path><path d="M19 4v2M19 9v2M19 14v2" stroke="#000" stroke-width="1.5"></path></svg>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    // Recupera la selección guardada (por ejemplo, al volver desde Pago).
+    let r = null;
+    try { r = JSON.parse(localStorage.getItem('masp-sel') || 'null'); } catch (e) {}
+    const ok = r && Array.isArray(r.q) && r.q.length === 4;
+    this.state = {
+      q: ok ? r.q.map(n => Math.max(0, n | 0)) : [0,0,0,0],
+      date: ok && typeof r.date === 'string' ? r.date : null,
+      slot: ok && typeof r.date === 'string' && typeof r.slot === 'string' ? r.slot : null,
+      calOpen:false, month:0, allSlots:false, seq:0
+    };
+  }
+  // Guarda la selección para Pago y Confirmación. Si el almacenamiento no está disponible, esas pantallas usan datos de ejemplo.
+  persist(v){ try { localStorage.setItem('masp-sel', JSON.stringify(v)); } catch (e) {} }
+  money(n){ return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  pad(n){ return (n < 10 ? '0' : '') + n; }
+  key(y, m, d){ return y + '-' + this.pad(m + 1) + '-' + this.pad(d); }
+  // Disponibilidad simulada: hoy = 16 dic 2026. Lunes cerrado, feriados cerrados, 19 dic agotado.
+  status(y, m, d){
+    const k = this.key(y, m, d);
+    const today = new Date(2026, 11, 16), dt = new Date(y, m, d);
+    if (dt < today) return 'past';
+    if (dt.getDay() === 1) return 'closed';
+    if (['2026-12-24','2026-12-25','2026-12-31','2027-01-01'].indexOf(k) >= 0) return 'closed';
+    if (k === '2026-12-19') return 'soldout';
+    return 'ok';
+  }
+  slotsFor(k){
+    const p = k.split('-').map(Number), dow = new Date(p[0], p[1] - 1, p[2]).getDay();
+    const last = dow === 2 ? 19 : (dow === 5 ? 20 : 17);
+    const out = [];
+    for (let h = 10; h <= last; h++) for (let mi = 0; mi < 60; mi += 30) {
+      if (h === last && mi > 0) continue;
+      const seed = (h * 7 + mi / 30 * 13 + p[2] * 5) % 41;
+      const rem = seed % 11 === 0 ? 0 : 300 - seed - (h < 12 ? 6 : 0);
+      out.push({ time: this.pad(h) + ':' + this.pad(mi), rem });
+    }
+    return out;
+  }
+  // ----- microinteracciones -----
+  anim(el, frames, opts){
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (el && el.animate && !calm) el.animate(frames, opts);
+  }
+  tap(ev, dir){
+    const btn = ev && ev.currentTarget;
+    const root = btn && btn.closest ? btn.closest('[data-root]') : null;
+    if (!root) return;
+    // Botón que se hunde y número que se desliza.
+    this.anim(btn.querySelector('svg'), [{transform:'none'}, {transform:'translateY(3px) scale(.82)'}, {transform:'none'}], {duration:300, easing:'ease-out'});
+    this.anim(btn.parentNode.querySelector('[data-qty]'), [{transform:'translateY(' + (dir > 0 ? '100%' : '-100%') + ')'}, {transform:'translateY(0)'}], {duration:300, easing:'ease-out'});
+    if (dir < 0) return;
+    // Mini ticket que vuela del «+» al ícono del Total, y sello al llegar.
+    const icon = root.querySelector('[data-ticket-icon]'), fly = root.querySelector('[data-fly]');
+    const R = root.getBoundingClientRect(), k = (R.width / root.offsetWidth) || 1;
+    const at = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2 - R.left) / k - 14, y: (r.top + r.height / 2 - R.top) / k - 10 }; };
+    const a = at(btn), b = at(icon);
+    const tr = (x, y, rest) => 'translate(' + x + 'px,' + y + 'px) ' + rest;
+    this.anim(fly, [
+      {opacity:1, transform: tr(a.x, a.y, 'scale(1.2)')},
+      {opacity:1, transform: tr((a.x + b.x) / 2, Math.min(a.y, b.y) - 36, 'scale(1.3) rotate(-14deg)'), offset:.45},
+      {opacity:1, transform: tr(b.x, b.y, 'scale(.8) rotate(0deg)')}
+    ], {duration:350, easing:'ease-in-out'});
+    this.anim(icon, [{transform:'none'}, {transform:'scale(1.45) rotate(-18deg)'}, {transform:'scale(.92) rotate(6deg)'}, {transform:'none'}], {duration:300, delay:330, easing:'ease-out'});
+  }
+  renderVals() {
+    const MAX = 9;
+    const DOW = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+    const DOWL = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    const MON = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    const MONS = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+    const base = [
+      {name:'Adulto', price:7000, desc:'Personas entre 18 y 64 años', one:'adulto'},
+      {name:'Estudiante', price:5000, desc:'Con credencial vigente', one:'estudiante'},
+      {name:'Niño/a', price:2000, desc:'Menores de 10 años', one:'niño o niña'},
+      {name:'Tercera edad', price:2000, desc:'Personas de 65 años o más', one:'persona de tercera edad'}
+    ];
+    const q = this.state.q;
+    let total = 0, count = 0;
+    base.forEach((b, i) => { total += b.price * q[i]; count += q[i]; });
+    const atMax = count >= MAX;
+    const items = base.map((b, i) => {
+      const sel = q[i] > 0;
+      const decOff = !sel;
+      return {
+        name: b.name, desc: b.desc, priceText: this.money(b.price), qty: q[i],
+        decOff, incOff: atMax,
+        decColor: decOff ? '#9A9A9A' : '#000', incColor: atMax ? '#9A9A9A' : '#000',
+        decLabel: 'Quitar ' + b.one, incLabel: 'Agregar ' + b.one,
+        groupLabel: b.name + ', cantidad',
+        rowStyle: 'display:flex;align-items:center;gap:12px;padding:14px 0;',
+        bandStyle: 'margin:0 -16px;padding:0 16px;' + (sel ? 'background:#DEF0FB;' : ''),
+        dec: (ev) => { this.tap(ev, -1); this.setState(s => { const n = s.q.slice(); n[i] = Math.max(0, n[i]-1); return {q:n}; }); },
+        inc: (ev) => { this.tap(ev, 1); this.setState(s => { const n = s.q.slice(); if (n.reduce((a,c)=>a+c,0) < MAX) n[i] = n[i]+1; return {q:n}; }); }
+      };
+    });
+
+    // ----- fecha -----
+    const selKey = this.state.date;
+    const hasDate = selKey !== null;
+    const pick = (k) => () => this.setState(s => ({ date: k, slot: null, calOpen: false, allSlots: false, seq: s.seq + 1 }));
+    const chipKeys = [];
+    const chips = [];
+    for (let i = 0; i < 5; i++) {
+      const dt = new Date(2026, 11, 16 + i), y = dt.getFullYear(), m = dt.getMonth(), d = dt.getDate();
+      const st = this.status(y, m, d), k = this.key(y, m, d);
+      const off = st !== 'ok', on = selKey === k;
+      chipKeys.push(k);
+      const tag = st === 'soldout' ? 'Agotado' : (st === 'closed' ? 'Cerrado' : (dt.getDay() === 5 ? 'Gratis 18h+' : (dt.getDay() === 2 ? 'Gratis' : '')));
+      const bg = off ? '#EDEDED' : (on ? '#DEF0FB' : '#fff');
+      const fg = off ? '#5b5b5b' : '#000';
+      const bd = off ? '#9A9A9A' : '#000';
+      chips.push({
+        dow: DOW[dt.getDay()], day: String(d), tag, off, on, pressed: on ? 'true' : 'false',
+        label: DOW[dt.getDay()] + ' ' + d + (tag ? ', ' + tag : ''),
+        style: 'position:relative;flex:1;min-width:0;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid ' + bd + ';background:' + bg + ';color:' + fg + ';padding:4px 0;' + (off ? 'text-decoration:line-through;' : ''),
+        pick: pick(k)
+      });
+    }
+    // calendario
+    const MONTHS = [{y:2026, m:11}, {y:2027, m:0}];
+    const mo = MONTHS[this.state.month];
+    const first = new Date(mo.y, mo.m, 1).getDay(), days = new Date(mo.y, mo.m + 1, 0).getDate();
+    const cells = [];
+    for (let i = 0; i < first; i++) cells.push({ day:'', off:true, hidden:'true', aria:'', pressed:'false', pick:() => {}, style:'min-height:44px;border:0;background:none;visibility:hidden' });
+    for (let d = 1; d <= days; d++) {
+      const st = this.status(mo.y, mo.m, d), k = this.key(mo.y, mo.m, d), off = st !== 'ok', on = selKey === k;
+      const why = st === 'soldout' ? 'sin entradas' : (st === 'closed' ? 'museo cerrado' : 'fecha pasada');
+      cells.push({
+        day: String(d), off, hidden:'false', pressed: on ? 'true' : 'false',
+        aria: d + ' de ' + MON[mo.m] + (off ? ', no disponible, ' + why : ''),
+        pick: pick(k),
+        style: 'min-height:44px;border:0;font-size:15px;font-weight:' + (on ? '700' : '400') + ';background:' + (on ? '#BB222B' : 'transparent') + ';color:' + (off ? '#6b6b6b' : (on ? '#fff' : '#000')) + ';' + (off ? 'text-decoration:line-through;' : '')
+      });
+    }
+    const dateName = (k) => { const p = k.split('-').map(Number), dt = new Date(p[0], p[1]-1, p[2]); return { short: DOW[dt.getDay()] + ' ' + p[2] + ' ' + MONS[p[1]-1], long: DOWL[dt.getDay()] + ' ' + p[2] + ' de ' + MON[p[1]-1] }; };
+
+    // ----- horario -----
+    const slotList = hasDate ? this.slotsFor(selKey) : [];
+    const shown = this.state.allSlots ? slotList : slotList.slice(0, 6);
+    const slots = shown.map(sl => {
+      const on = this.state.slot === sl.time, off = sl.rem === 0, low = sl.rem > 0 && sl.rem < 30;
+      return {
+        time: sl.time, off, checked: on ? 'true' : 'false',
+        note: off ? 'Agotado' : (low ? 'Quedan ' + sl.rem : 'Restantes ' + sl.rem),
+        noteStyle: 'font-size:13px;line-height:18px;color:' + (off ? '#6b6b6b' : (low ? '#8F1A21;font-weight:700' : '#3d3d3d')) + ';',
+        aria: sl.time + ', ' + (off ? 'agotado' : sl.rem + ' entradas restantes'),
+        style: 'width:100%;min-height:52px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border:2px solid ' + (on ? '#BB222B' : (off ? '#9A9A9A' : '#000')) + ';background:' + (on ? '#DEF0FB' : (off ? '#EDEDED' : '#fff')) + ';color:' + (off ? '#6b6b6b' : '#000') + ';' + (off ? 'text-decoration:line-through;' : ''),
+        pick: () => this.setState({ slot: sl.time })
+      };
+    });
+    const hasSlot = this.state.slot !== null;
+
+    const dateText = hasDate ? dateName(selKey).short : null;
+    const parts = [];
+    if (!hasDate) parts.push('la fecha');
+    if (hasDate && !hasSlot) parts.push('el horario');
+    if (count === 0) parts.push('al menos una entrada');
+    const missing = 'Elige ' + parts.join(', ').replace(/, ([^,]*)$/, ' y $1') + '.';
+    const cnt = count === 0 ? 'Sin entradas' : (count === 1 ? '1 entrada' : count + ' entradas');
+    const ready = count > 0 && hasDate && hasSlot;
+    this.persist({ date: selKey, slot: this.state.slot, q: q.slice(), ready });
+    return {
+      dates: chips, items, atMax, cells, slots, hasDate, noDate: !hasDate,
+      countText: count === 0 ? 'Llevas 0 de 9.' : 'Llevas ' + count + ' de 9.',
+      dateHint: hasDate ? 'Visitarás el museo el ' + dateName(selKey).long + '.' : 'Elige el día en que visitarás el museo.',
+      calOpen: this.state.calOpen ? 'true' : 'false', calShow: this.state.calOpen,
+      calToggleLabel: this.state.calOpen ? 'Ocultar calendario' : 'Ver calendario completo',
+      toggleCal: () => this.setState(s => ({ calOpen: !s.calOpen })),
+      monthLabel: MON[mo.m].charAt(0).toUpperCase() + MON[mo.m].slice(1) + ' ' + mo.y,
+      prevMonthOff: this.state.month === 0, nextMonthOff: this.state.month === MONTHS.length - 1,
+      prevMonth: () => this.setState(s => ({ month: Math.max(0, s.month - 1) })),
+      nextMonth: () => this.setState(s => ({ month: Math.min(MONTHS.length - 1, s.month + 1) })),
+      slotsAll: this.state.allSlots ? 'true' : 'false',
+      slotsToggleLabel: this.state.allSlots ? 'Ver menos horarios' : 'Ver todos los horarios (' + slotList.length + ')',
+      toggleSlots: () => this.setState(s => ({ allSlots: !s.allSlots })),
+      missingText: missing,
+      count, hasTickets: count > 0, ticketFill: count > 0 ? '#FFE159' : '#fff',
+      otherDate: hasDate && chipKeys.indexOf(selKey) < 0,
+      unfoldClass: this.state.seq % 2 ? 'unfold-a' : 'unfold-b',
+      totalText: this.money(total),
+      summaryText: (hasDate ? dateText + ' · ' : '') + (hasSlot ? this.state.slot + ' · ' : '') + cnt,
+      canPay: ready, cannotPay: !ready,
+      payLabel: 'Continuar al pago (' + count + ')'
+    };
+  }
+}
+</script>
+</body>
+</html>
