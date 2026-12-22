@@ -250,7 +250,7 @@ button:disabled{cursor:not-allowed}
             <h3 style="margin:0;font-size:16px;line-height:20px;font-weight:700">Datos de la tarjeta</h3>
             <div>
               <label style="display:block;font-size:13px;line-height:18px;font-weight:700">Número de tarjeta
-                <input id="f-num" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" value="{{ num }}" onChange="{{ onNum }}" aria-invalid="{{ numInv }}" aria-describedby="f-num-e" style="{{ numStyle }}">
+                <input id="f-num" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="19" value="{{ num }}" onInput="{{ onNumInput }}" onChange="{{ onNum }}" aria-invalid="{{ numInv }}" aria-describedby="f-num-e" style="{{ numStyle }}">
               </label>
               <sc-if value="{{ numErr }}" hint-placeholder-val="{{ false }}"><div id="f-num-e" style="margin-top:3px;font-size:12px;line-height:16px;font-weight:700;color:#8F1A21">✕ {{ numMsg }}</div></sc-if>
             </div>
@@ -423,7 +423,18 @@ class Component extends DCLogic {
       summaryTitle: errList.length === 1 ? 'Revisa 1 dato para continuar' : 'Revisa ' + errList.length + ' datos para continuar',
       errList,
       num: s.num, exp: s.exp, cvv: s.cvv, nom: s.nom,
-      onNum: (ev) => this.setState({ num: ev.target.value }),
+      // Agrupa de a 4 dígitos mientras se escribe o se pega, y deja el cursor donde estaba.
+      onNumInput: (ev) => {
+        const el = ev.target, pos = el.selectionStart == null ? el.value.length : el.selectionStart;
+        const before = el.value.slice(0, pos).replace(/\D/g, '').length;
+        const f = el.value.replace(/\D/g, '').slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ');
+        el.value = f;
+        let np = 0, seen = 0;
+        while (np < f.length && seen < before) { if (/\d/.test(f[np])) seen++; np++; }
+        try { el.setSelectionRange(np, np); } catch (e) {}
+        this.setState({ num: f });
+      },
+      onNum: (ev) => this.setState({ num: ev.target.value.replace(/\D/g, '').slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ') }),
       onExp: (ev) => this.setState({ exp: ev.target.value }),
       onCvv: (ev) => this.setState({ cvv: ev.target.value }),
       onNom: (ev) => this.setState({ nom: ev.target.value }),
