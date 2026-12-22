@@ -15,7 +15,7 @@ Documento de diseño y hand off del flujo **Home → Entradas → Pago → Confi
 |---|---|---|---|
 | 0 | Home | `index.html` | "Tickets" y "Reservar entrada" → Entradas |
 | 1 | Entradas | `entradas.html` | "Continuar al pago" → Pago · "Volver" → Home |
-| 2 | Pago | `pago.html` | "Volver" → Entradas · "Ver mis entradas" (pago aprobado) → Confirmación |
+| 2 | Pago | `pago.html` | "Volver" → Entradas · pantalla "Procesando tu compra…" (spinner, 2,2 s) → Confirmación automáticamente |
 | 3 | Confirmación | `confirmacion.html` | "Volver al inicio" → Home |
 | — | Estados difíciles | `estados.html` | Galería de referencia, sin navegación |
 
@@ -113,7 +113,7 @@ Detalle completo, con disparador, acción y hand off, en `estados.html`.
 | C2 | Confirmación | No quedan entradas al confirmar |
 | C3 | Confirmación | No se pueden mostrar las entradas |
 
-Además, Pago incluye: cargando, quedan 2 minutos, error de pago, sin conexión, reserva expirada y pago aprobado.
+Además, Pago incluye: cargando, quedan 2 minutos, error de pago, sin conexión, reserva expirada y "Procesando tu compra…" (spinner que lleva solo a Confirmación).
 
 Reglas comunes:
 - Todo error se dice con **texto + ícono o forma**, no solo con color.

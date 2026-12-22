@@ -23,7 +23,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #000;
 button:disabled{cursor:not-allowed}
 @keyframes sk{0%{opacity:1}50%{opacity:.45}100%{opacity:1}}
 .sk{background:#E3E3E3;animation:sk 1.4s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{width:48px;height:48px;box-sizing:border-box;border:5px solid #EDEDED;border-top-color:#BB222B;border-radius:50%;animation:spin .8s linear infinite}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}.spin{animation:none;border-top-color:#BB222B;border-right-color:#BB222B}}
 </style>
 </helmet>
 <div style="width:390px;box-sizing:border-box;background:#fff;font-family:Inter,system-ui,sans-serif;color:#000">
@@ -77,11 +79,11 @@ button:disabled{cursor:not-allowed}
     </sc-if>
 
     <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
-      <div style="padding:28px 0">
-        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true"><path d="M18 5h20l13 13v20L38 51H18L5 38V18z" fill="#33AE69" stroke="#000" stroke-width="2"/><path d="M17 29l8 8 15-17" stroke="#000" stroke-width="3" stroke-linecap="square"/></svg>
-        <h2 style="margin:14px 0 0;font-size:22px;line-height:28px;font-weight:700" role="status">Pago aprobado</h2>
-        <p style="margin:8px 0 0;font-size:14px;line-height:20px;color:#3d3d3d">Ya tenemos tu compra. Toca el botón para ver tus entradas y tu código de reserva.</p>
-        <a href="confirmacion.html" style="margin-top:18px;height:52px;background:#BB222B;color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none">Ver mis entradas</a>
+      <div role="status" aria-live="polite" style="padding:56px 0 28px;display:flex;flex-direction:column;align-items:center;text-align:center">
+        <div class="spin" aria-hidden="true"></div>
+        <h2 style="margin:22px 0 0;font-size:22px;line-height:28px;font-weight:700">Procesando tu compra…</h2>
+        <p style="margin:8px 0 0;font-size:14px;line-height:20px;color:#3d3d3d">No cierres esta pantalla. En un momento verás tus entradas.</p>
+        <a href="confirmacion.html" style="margin-top:22px;min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:700;color:#BB222B">Si no avanza, toca aquí</a>
       </div>
     </sc-if>
 
@@ -357,6 +359,7 @@ class Component extends DCLogic {
     const sel = this.sel();
     const isExpired = sc === 'expired';
     const isDone = s.phase === 'done' && !isExpired;
+    if (isDone && !this._nav) this._nav = setTimeout(() => { location.href = 'confirmacion.html'; }, 2200);
     const isDeclined = sc === 'declined' && !isDone;
     const isTimeout = sc === 'timeout' && !isDone;
     const isForm = !isExpired && !isDone && !isDeclined && !isTimeout;
