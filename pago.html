@@ -257,7 +257,7 @@ button:disabled{cursor:not-allowed}
             <div style="display:flex;gap:12px;align-items:flex-start">
               <div style="flex:1">
                 <label style="display:block;font-size:13px;line-height:18px;font-weight:700">Vencimiento
-                  <input id="f-exp" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" value="{{ exp }}" onChange="{{ onExp }}" aria-invalid="{{ expInv }}" aria-describedby="f-exp-e" style="{{ expStyle }}">
+                  <input id="f-exp" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" maxlength="5" value="{{ exp }}" onInput="{{ onExpInput }}" onChange="{{ onExp }}" aria-invalid="{{ expInv }}" aria-describedby="f-exp-e" style="{{ expStyle }}">
                 </label>
                 <sc-if value="{{ expErr }}" hint-placeholder-val="{{ false }}"><div id="f-exp-e" style="margin-top:3px;font-size:12px;line-height:16px;font-weight:700;color:#8F1A21">✕ {{ expMsg }}</div></sc-if>
               </div>
@@ -340,6 +340,14 @@ class Component extends DCLogic {
     };
   }
   // Deja anotado el método con que se pagó, para el resumen de Confirmación.
+  fmtExp(raw, deleting){
+    let d = String(raw).replace(/\D/g, '');
+    if (d && /[2-9]/.test(d[0])) d = '0' + d;
+    d = d.slice(0, 4);
+    if (d.length >= 3) return d.slice(0, 2) + '/' + d.slice(2);
+    if (d.length === 2 && !deleting) return d + '/';
+    return d;
+  }
   remember(method){
     try { const r = JSON.parse(localStorage.getItem('masp-sel') || 'null') || {}; r.method = method; localStorage.setItem('masp-sel', JSON.stringify(r)); } catch (e) {}
   }
@@ -435,7 +443,19 @@ class Component extends DCLogic {
         this.setState({ num: f });
       },
       onNum: (ev) => this.setState({ num: ev.target.value.replace(/\D/g, '').slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ') }),
-      onExp: (ev) => this.setState({ exp: ev.target.value }),
+      onExpInput: (ev) => {
+        const el = ev.target, raw = el.value, pos = el.selectionStart == null ? raw.length : el.selectionStart;
+        const deleting = /^delete/.test(ev.inputType || '');
+        const before = raw.slice(0, pos).replace(/\D/g, '').length;
+        const f = this.fmtExp(raw, deleting);
+        el.value = f;
+        let np = 0, seen = 0;
+        if (pos >= raw.length) np = f.length;
+        else { while (np < f.length && seen < before) { if (/\d/.test(f[np])) seen++; np++; } }
+        try { el.setSelectionRange(np, np); } catch (e) {}
+        this.setState({ exp: f });
+      },
+      onExp: (ev) => this.setState({ exp: this.fmtExp(ev.target.value, true) }),
       onCvv: (ev) => this.setState({ cvv: ev.target.value }),
       onNom: (ev) => this.setState({ nom: ev.target.value }),
       numErr: !!e.num, numMsg: e.num || '', numInv: e.num ? 'true' : 'false', numStyle: fstyle('num'),
