@@ -13,11 +13,11 @@ Documento de diseño y hand off del flujo **Home → Entradas → Pago → Confi
 
 | Paso | Pantalla | Archivo | Salidas |
 |---|---|---|---|
-| 0 | Home | `Home.dc.html` | "Tickets" y "Reservar entrada" → Entradas |
-| 1 | Entradas | `Main.dc.html` | "Continuar al pago" → Pago · "Volver" → Home |
-| 2 | Pago | `Pago.dc.html` | "Volver" → Entradas · "Ver mis entradas" (pago aprobado) → Confirmación |
-| 3 | Confirmación | `Confirmacion.dc.html` | "Volver al inicio" → Home |
-| — | Estados difíciles | `Estados.dc.html` | Galería de referencia, sin navegación |
+| 0 | Home | `index.html` | "Tickets" y "Reservar entrada" → Entradas |
+| 1 | Entradas | `entradas.html` | "Continuar al pago" → Pago · "Volver" → Home |
+| 2 | Pago | `pago.html` | "Volver" → Entradas · "Ver mis entradas" (pago aprobado) → Confirmación |
+| 3 | Confirmación | `confirmacion.html` | "Volver al inicio" → Home |
+| — | Estados difíciles | `estados.html` | Galería de referencia, sin navegación |
 
 Selección entre pantallas: Entradas guarda fecha, horario y cantidades en el almacenamiento del navegador (clave `masp-sel`). Pago y Confirmación las leen para el resumen, el total, el botón de pago y el número de QR. Pago anota el método usado para el resumen de Confirmación. Si el almacenamiento no está disponible o no hay selección completa, usan un ejemplo (miércoles 16 dic 2026, 10:30, 1 Adulto · 1 Estudiante, $12.000, tarjeta). Al volver a Entradas se recupera la selección.
 
@@ -98,7 +98,7 @@ Selección entre pantallas: Entradas guarda fecha, horario y cantidades en el al
 
 ## 4. Estados difíciles
 
-Detalle completo, con disparador, acción y hand off, en `Estados.dc.html`.
+Detalle completo, con disparador, acción y hand off, en `estados.html`.
 
 | Id | Pantalla | Estado |
 |---|---|---|
