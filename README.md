@@ -57,7 +57,7 @@ Proyecto estático: en Vercel, importa el repositorio, framework "Other", sin co
 
 ## Pendiente / supuestos
 
-- Moneda: precios en pesos chilenos simulados; falta decidir si van en R$.
+- Moneda: todos los precios están en pesos chilenos (CLP) simulados, con el español como idioma por defecto.
 - Datos del MASP verificados y no verificados: ver la sección 7 de `design.md`.
 - Idiomas Pt y En: solo visuales, desactivados.
 - Las imágenes del Inicio son de referencia para este ejercicio académico; confirma su origen y derechos antes de difundir el sitio.

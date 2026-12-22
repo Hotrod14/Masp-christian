@@ -168,8 +168,8 @@ Solo para el prototipo (no van a producción): el botón de repetir animación s
 **Verificado con información pública del MASP:** acepta Pix, tarjetas, débito y Vale Cultura; reembolsos por Pix hasta 48 h; no hay reprogramación; las entradas valen para el horario elegido; gratuito martes 10–20 h (ingreso hasta 19 h) y viernes 18–21 h (ingreso hasta 20 h); miércoles a domingo 10–18 h (ingreso hasta 17 h); lunes cerrado; gratis hasta 10 años; entrada completa R$85 y media R$42; cancelación hasta 7 días después de la compra y con al menos 48 h de anticipación a la visita.
 
 **Supuesto o simulado (por validar con el MASP):**
-- Precios en pesos chilenos ($7.000, $5.000, $2.000). Decisión pendiente: R$ o CLP.
-- Sección "Amigo MASP" del Home: textos y precios (R$ 158 / R$ 315 / R$ 525 al año) tomados del diseño de Christian, sin verificar con el MASP. Van en reales mientras la compra de entradas está en pesos chilenos: hay que unificar la moneda.
+- Moneda decidida: pesos chilenos (CLP), porque el idioma por defecto es español. Precios de entradas simulados ($7.000, $5.000, $2.000).
+- Sección "Amigo MASP" del Home: precios convertidos desde R$ 158 / 315 / 525 a CLP con un tipo de cambio aproximado de 167 CLP por real y redondeados a $500 ($26.500 / $52.500 / $87.500 al año). Son valores simulados, sin verificar con el MASP.
 - Tope de 9 entradas por cuenta al día y el historial por cuenta ("Ya compraste 3…").
 - Validación de un QR por entrada y plazo de vida del código Pix.
 - Cupos por horario ("Restantes N", "Quedan N").
