@@ -186,3 +186,8 @@ Solo para el prototipo (no van a producción): el botón de repetir animación s
 4. Emisión de entradas asíncrona: sondear el estado y enviar por correo si pasan 30 segundos.
 5. Mensajes de error sin códigos técnicos del banco, sin culpar al usuario.
 6. Los elementos "solo prototipo" de la sección 5 no deben llegar a producción.
+
+## Layout responsivo y scroll
+
+- Ancho fluido: el viewport usa `width=device-width` y las páginas ocupan el 100 % del ancho; en escritorio el marco se centra a 390 px. Revisado sin scroll horizontal en 360, 393, 412 y 430 px.
+- Un solo scroll vertical: el header (volver, paso, progreso y título) queda fijo arriba; el contenido y la barra inferior (Total / Pagar) se desplazan juntos al final de la página.

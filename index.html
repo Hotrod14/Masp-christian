@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>MASP · Inicio</title>
 <link rel="icon" href="data:,">
-<meta name="viewport" content="width=390, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/site.css">
 <link rel="expect" href="#dc-root" blocking="render">
 <script src="vendor/morphdom.min.js"></script>
@@ -26,7 +26,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #000;
 .h2{margin:2px 0 0;font-size:34px;line-height:40px;font-weight:700;color:#000}
 </style>
 </helmet>
-<div style="width:375px;background:#fff;font-family:Inter,system-ui,sans-serif;color:#000;position:relative;overflow:hidden">
+<div style="width:100%;background:#fff;font-family:Inter,system-ui,sans-serif;color:#000;position:relative;overflow:hidden">
 
   <header style="position:relative;height:106px">
     <button type="button" aria-label="Abrir menú" style="position:absolute;left:8px;top:48px;width:44px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center">
@@ -45,7 +45,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #000;
     </a>
   </header>
 
-  <img src="assets/hero.png" alt="Un grupo de jóvenes levanta la mano en una sala del museo mientras un guía presenta obras de arte" style="display:block;width:375px;height:208px;object-fit:cover">
+  <img src="assets/hero.png" alt="Un grupo de jóvenes levanta la mano en una sala del museo mientras un guía presenta obras de arte" style="display:block;width:100%;height:208px;object-fit:cover">
 
   <div class="sec" style="padding-top:10px;padding-bottom:0">
     <div style="position:absolute;right:16px;top:12px;width:8px;height:8px;background:#33AE69" aria-hidden="true"></div>
@@ -116,7 +116,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #000;
   <section class="sec" aria-labelledby="h-car" style="padding-top:20px">
     <p class="lab">02 -</p>
     <h2 id="h-car" class="h2">En cartelera</h2>
-    <img src="assets/exposicion.png" alt="Retrato en blanco y negro de una mujer de pelo claro y voluminoso que mira hacia un lado" style="display:block;width:345px;height:196px;object-fit:cover;margin-top:12px">
+    <img src="assets/exposicion.png" alt="Retrato en blanco y negro de una mujer de pelo claro y voluminoso que mira hacia un lado" style="display:block;width:calc(100% - 30px);height:196px;object-fit:cover;margin-top:12px">
     <div style="position:relative;margin-top:14px">
       <p style="margin:0;font-size:21px;line-height:25px;font-weight:700;color:#5b5b5b">Exposição<br>Manuel Herreros &amp; Mateo<br>Manaure: mi nombre es Venezuela</p>
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;right:-4px;top:0"><path d="M12 0V24M0 12H24" stroke="#BB222B" stroke-width="1" fill="none"/></svg>
@@ -161,8 +161,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #000;
     <img src="assets/newsletter.png" alt="Ilustración del edificio del MASP, con su estructura roja suspendida" style="position:absolute;right:24px;top:2px;width:108px;height:auto;display:block">
     <p style="margin:6px 0 0;font-size:15px;line-height:20px;color:#5b5b5b">Entérate antes de tu próxima visita</p>
     <label for="news-mail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Correo electrónico</label>
-    <input id="news-mail" type="email" autocomplete="email" placeholder="Correo electrónico" style="display:block;width:345px;height:44px;margin-top:14px;border:2px solid #000;padding:0 10px;font-size:15px;background:#fff;color:#000">
-    <button type="button" style="margin-top:14px;width:345px;height:44px;border:0;background:#BB222B;color:#fff;font-size:15px;font-weight:700">Suscribirme</button>
+    <input id="news-mail" type="email" autocomplete="email" placeholder="Correo electrónico" style="display:block;width:calc(100% - 30px);height:44px;margin-top:14px;border:2px solid #000;padding:0 10px;font-size:15px;background:#fff;color:#000">
+    <button type="button" style="margin-top:14px;width:calc(100% - 30px);height:44px;border:0;background:#BB222B;color:#fff;font-size:15px;font-weight:700">Suscribirme</button>
   </section>
 
   <footer style="background:#000;height:84px;display:flex;align-items:center;justify-content:center">

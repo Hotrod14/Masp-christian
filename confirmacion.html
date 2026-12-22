@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Confirmación de compra</title>
 <link rel="icon" href="data:,">
-<meta name="viewport" content="width=390, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/site.css">
 <link rel="expect" href="#dc-root" blocking="render">
 <script src="vendor/morphdom.min.js"></script>
@@ -34,8 +34,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #000;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.draw-a,.draw-b,.enter-a,.enter-b{animation:none}.slide{animation:none;left:13%}}
 </style>
 </helmet>
-<div style="width:390px;min-height:100vh;box-sizing:border-box;background:#fff;font-family:Inter,system-ui,sans-serif;color:#000;padding:0 16px 32px">
+<div style="width:100%;min-height:100dvh;box-sizing:border-box;background:#fff;font-family:Inter,system-ui,sans-serif;color:#000;padding:0 16px 32px">
 
+  <div data-header style="position:sticky;top:0;z-index:30;background:#fff;margin:0 -16px;padding:0 16px">
   <div style="padding:8px 0 0;display:flex;align-items:center;justify-content:flex-end;height:44px">
     <div style="font-size:13px;line-height:18px;color:#5b5b5b;font-weight:600">{{ stepText }}</div>
   </div>
@@ -58,6 +59,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #000;outline-offset:2px}
       <button type="button" lang="pt" aria-disabled="true" data-oos aria-label="Português, no disponible en el prototipo" style="min-width:32px;min-height:44px;border:0;background:none;padding:0;font-size:20px;font-weight:700;color:#767676">Pt</button>
       <button type="button" lang="en" aria-disabled="true" data-oos aria-label="English, no disponible en el prototipo" style="min-width:32px;min-height:44px;border:0;background:none;padding:0;font-size:20px;font-weight:700;color:#767676">En</button>
     </div>
+  </div>
   </div>
 
   <sc-if value="{{ isOk }}" hint-placeholder-val="{{ true }}">
