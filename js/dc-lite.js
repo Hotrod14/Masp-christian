@@ -135,4 +135,51 @@
     });
     window.addEventListener('pageshow', function (ev) { if (ev.persisted) document.documentElement.classList.remove('leaving'); });
   }
+
+  /* Snackbar "Fuera de alcance": para botones y enlaces que en este prototipo no llevan a ninguna acción. */
+  (function () {
+    var MSG = 'Fuera de alcance para esta versión', bar, timer;
+    function ensure() {
+      if (bar) return bar;
+      bar = document.createElement('div');
+      bar.id = 'snackbar'; bar.setAttribute('role', 'status'); bar.setAttribute('aria-live', 'polite');
+      document.body.appendChild(bar); return bar;
+    }
+    function bottomOffset() {
+      var off = 0, vh = window.innerHeight, nodes = document.querySelectorAll('#dc-root [data-bottom-bar], #dc-root *');
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i], st = getComputedStyle(n), mark = n.hasAttribute('data-bottom-bar');
+        if (!mark && (st.position === 'static' || st.position === 'absolute')) continue;
+        var r = n.getBoundingClientRect();
+        if (r.height > 0 && r.height < 300 && r.bottom >= vh - 4 && r.top > vh / 3) off = Math.max(off, vh - r.top);
+      }
+      return off + 12;
+    }
+    function show() {
+      var b = ensure();
+      b.textContent = ''; b.style.bottom = bottomOffset() + 'px';
+      void b.offsetWidth;
+      b.textContent = MSG; b.classList.add('on');
+      clearTimeout(timer); timer = setTimeout(function () { b.classList.remove('on'); }, 4000);
+    }
+    function hasHandler(el) {
+      for (var n = el; n && n !== document.body; n = n.parentElement) { if (n.hasAttribute && n.hasAttribute('data-h-click')) return true; }
+      return false;
+    }
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest && e.target.closest('a,button,[role="button"]');
+      if (!el) return;
+      var oos = el.hasAttribute('data-oos');
+      if (!oos) {
+        if (el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+        if (el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-current')) return;
+        if (el.tagName === 'A') {
+          var h = el.getAttribute('href');
+          if (h === null || (h.charAt(0) === '#' && !(h.length > 1 && document.querySelector(h)))) oos = true;
+        } else if (!hasHandler(el) && !(el.form && el.type === 'submit') && !el.closest('label')) oos = true;
+      }
+      if (!oos) return;
+      e.preventDefault(); show();
+    }, true);
+  })();
 })();

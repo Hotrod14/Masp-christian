@@ -140,6 +140,7 @@ Seis campos por cada una: **elemento, trigger, propiedad, valores, duración, ea
 | 9 | Barra de espera de "Pago recibido" | Estado de espera | left del tramo rojo | −30 % → 100 % | 1,2 s, infinita | linear (loader) |
 | 10 | Calendario completo; info de Pix; QR/código de Pix; formulario de tarjeta | Pulsar "Ver calendario completo"; elegir Pix o tarjeta; generar código Pix | opacity | 0 → 1 | 300 ms | ease-out |
 | 11 | Transición entre páginas (Home, Entradas, Pago, Confirmación) | Navegar con un enlace | opacity (fundido cruzado, View Transitions entre documentos; respaldo con fundido de 200 ms al salir y 250 ms al entrar) | 0 ↔ 1 | 250 ms | ease-in-out |
+| 12 | Snackbar "Fuera de alcance para esta versión" | Pulsar un botón o enlace sin acción en el prototipo (menú, idiomas Pt/En, enlaces del Home, Suscribirme, descargar entradas, agregar al calendario) | opacity | 0 → 1 y de vuelta a 0 | 200 ms; visible 4 s | ease-out |
 
 Desviaciones frente a la tabla de la clase (micro-feedback 100–200 ms; transición de elemento 200–300 ms):
 - La #3 dura 300 ms, por encima del rango de micro-feedback.

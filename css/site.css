@@ -28,3 +28,8 @@ html,body{margin:0;background:#E9E9E9}
   .no-vt.leaving #dc-root{transition:none}
   @view-transition{navigation:none}
 }
+
+/* ---- Snackbar "Fuera de alcance" ---- */
+#snackbar{position:fixed;left:50%;bottom:24px;z-index:1000;width:calc(100% - 32px);max-width:358px;box-sizing:border-box;transform:translateX(-50%);padding:14px 16px;background:#000;border-left:6px solid #FFE159;color:#fff;font:600 14px/20px Inter,system-ui,sans-serif;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease-out,visibility 0s linear .2s}
+#snackbar.on{opacity:1;visibility:visible;transition:opacity .2s ease-out,visibility 0s}
+@media (prefers-reduced-motion:reduce){#snackbar,#snackbar.on{transition:none}}
