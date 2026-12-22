@@ -191,3 +191,8 @@ Solo para el prototipo (no van a producción): el botón de repetir animación s
 
 - Ancho fluido: el viewport usa `width=device-width` y las páginas ocupan el 100 % del ancho; en escritorio el marco se centra a 390 px. Revisado sin scroll horizontal en 360, 393, 412 y 430 px.
 - Un solo scroll vertical: el header (volver, paso, progreso y título) queda fijo arriba; el contenido y la barra inferior (Total / Pagar) se desplazan juntos al final de la página.
+
+## Estado de la compra
+
+- La selección se guarda en el navegador mientras se compra (Home, Entradas y Pago la comparten).
+- Al completar el pago, la selección se borra: Home y Entradas arrancan vacíos. Solo se conserva una copia de la compra para mostrar la Confirmación, y esa copia se elimina al volver a Entradas.

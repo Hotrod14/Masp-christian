@@ -353,7 +353,9 @@ class Component extends DCLogic {
     return d;
   }
   remember(method){
-    try { const r = JSON.parse(localStorage.getItem('masp-sel') || 'null') || {}; r.method = method; localStorage.setItem('masp-sel', JSON.stringify(r)); } catch (e) {}
+    // Compra completada: la selección pasa a 'masp-order' (solo para mostrar la Confirmación) y se limpia 'masp-sel',
+    // así Home y Entradas arrancan sin entradas seleccionadas.
+    try { const r = JSON.parse(localStorage.getItem('masp-sel') || 'null') || {}; r.method = method; localStorage.setItem('masp-order', JSON.stringify(r)); localStorage.removeItem('masp-sel'); } catch (e) {}
   }
   renderVals() {
     const s = this.state;

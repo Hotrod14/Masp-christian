@@ -246,7 +246,7 @@ class Component extends DCLogic {
     const MONS = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
     let d = { date:'2026-12-16', slot:'10:30', q:[1,1,0,0], method:1 };
     try {
-      const r = JSON.parse(localStorage.getItem('masp-sel') || 'null');
+      const r = JSON.parse(localStorage.getItem('masp-order') || localStorage.getItem('masp-sel') || 'null');
       if (r && r.ready && Array.isArray(r.q) && r.q.length === 4) d = { date:r.date, slot:r.slot, q:r.q, method: r.method === 0 ? 0 : 1 };
     } catch (e) {}
     const p = d.date.split('-').map(Number), dt = new Date(p[0], p[1] - 1, p[2]);

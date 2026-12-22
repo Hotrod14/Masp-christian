@@ -215,7 +215,7 @@ class Component extends DCLogic {
     super(props);
     // Recupera la selección guardada (por ejemplo, al volver desde Pago).
     let r = null;
-    try { r = JSON.parse(localStorage.getItem('masp-sel') || 'null'); } catch (e) {}
+    try { r = JSON.parse(localStorage.getItem('masp-sel') || 'null'); localStorage.removeItem('masp-order'); } catch (e) {}
     const ok = r && Array.isArray(r.q) && r.q.length === 4;
     this.state = {
       q: ok ? r.q.map(n => Math.max(0, n | 0)) : [0,0,0,0],

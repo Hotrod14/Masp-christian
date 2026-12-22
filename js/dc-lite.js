@@ -136,6 +136,9 @@
     window.addEventListener('pageshow', function (ev) { if (ev.persisted) document.documentElement.classList.remove('leaving'); });
   }
 
+  /* Si el navegador restaura la página desde su caché (botón Atrás), recarga para no mostrar una selección vieja. */
+  window.addEventListener('pageshow', function (ev) { if (ev.persisted) location.reload(); });
+
   /* Snackbar "Fuera de alcance": para botones y enlaces que en este prototipo no llevan a ninguna acción. */
   (function () {
     var MSG = 'Fuera de alcance para esta versión', bar, timer;
