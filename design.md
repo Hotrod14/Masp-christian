@@ -169,6 +169,7 @@ Solo para el prototipo (no van a producción): el botón de repetir animación s
 
 **Supuesto o simulado (por validar con el MASP):**
 - Precios en pesos chilenos ($7.000, $5.000, $2.000). Decisión pendiente: R$ o CLP.
+- Sección "Amigo MASP" del Home: textos y precios (R$ 158 / R$ 315 / R$ 525 al año) tomados del diseño de Christian, sin verificar con el MASP. Van en reales mientras la compra de entradas está en pesos chilenos: hay que unificar la moneda.
 - Tope de 9 entradas por cuenta al día y el historial por cuenta ("Ya compraste 3…").
 - Validación de un QR por entrada y plazo de vida del código Pix.
 - Cupos por horario ("Restantes N", "Quedan N").
