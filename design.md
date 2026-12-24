@@ -141,6 +141,7 @@ Seis campos por cada una: **elemento, trigger, propiedad, valores, duración, ea
 | 10 | Calendario completo; info de Pix; QR/código de Pix; formulario de tarjeta | Pulsar "Ver calendario completo"; elegir Pix o tarjeta; generar código Pix | opacity | 0 → 1 | 300 ms | ease-out |
 | 11 | Transición entre páginas (Home, Entradas, Pago, Confirmación) | Navegar con un enlace | opacity (fundido cruzado, View Transitions entre documentos; respaldo con fundido de 200 ms al salir y 250 ms al entrar) | 0 ↔ 1 | 250 ms | ease-in-out |
 | 12 | Snackbar "Fuera de alcance para esta versión" | Pulsar un botón o enlace sin acción en el prototipo (menú, idiomas Pt/En, enlaces del Home, Suscribirme, descargar entradas, agregar al calendario) | opacity | 0 → 1 y de vuelta a 0 | 200 ms; visible 4 s | ease-out |
+| 13 | Spinner "Procesando tu compra…" | Pago completado (tarjeta o Pix) | rotate (anillo con tramo rojo) | 0° → 360° | 0,8 s por vuelta, infinita; la pantalla dura 2,2 s y pasa sola a Confirmación | linear (loader) |
 
 Desviaciones frente a la tabla de la clase (micro-feedback 100–200 ms; transición de elemento 200–300 ms):
 - La #3 dura 300 ms, por encima del rango de micro-feedback.
@@ -197,3 +198,42 @@ Solo para el prototipo (no van a producción): el botón de repetir animación s
 
 - La selección se guarda en el navegador mientras se compra (Home, Entradas y Pago la comparten).
 - Al completar el pago, la selección se borra: Home y Entradas arrancan vacíos. Solo se conserva una copia de la compra para mostrar la Confirmación, y esa copia se elimina al volver a Entradas.
+
+---
+
+## 9. Anotaciones de hand off: microinteracciones
+
+### 9.1 Reglas generales
+
+- **Qué se anima:** solo `opacity` y `transform` (más `clip-path`, `stroke-dashoffset` y `background-color` donde se indica). Ninguna animación cambia el layout (ancho, alto o márgenes), así que no hay saltos en el contenido.
+- **Tokens de movimiento sugeridos:** `motion-fast` 200 ms (feedback y avisos), `motion-base` 300 ms (aparición de paneles y estados), `motion-page` 250 ms (cambio de página), `motion-loader` 0,8 a 1,4 s (solo bucles de carga). Easing: `ease-out` para entradas, `ease-in-out` para trayectos y fundidos cruzados, `linear` para loaders.
+- **Movimiento reducido:** con `prefers-reduced-motion: reduce` se elimina toda animación; el estado final se muestra de inmediato. El spinner queda como anillo fijo y la transición de página no se aplica.
+- **Las animaciones se reproducen al montar el elemento**, no al re-renderizar. En un framework: usar el montaje del componente (transición de entrada) y no depender de clases que se mantienen puestas.
+- **Reiniciar una animación CSS** que debe repetirse (por ejemplo, el check al volver a elegir fecha): el prototipo alterna dos nombres de keyframes idénticos (`...A` / `...B`). En producción basta con cambiar la `key` del elemento o usar la Web Animations API.
+- **Nada de esto bloquea al usuario:** ninguna animación impide pulsar, y ninguna supera los 350 ms salvo los loaders.
+
+### 9.2 Ficha por microinteracción
+
+| # | Dónde está en el código | Estados | Para producción |
+|---|---|---|---|
+| 1 | `entradas.html`, clase `.chk`, keyframes `chkIn` | Inicio: check invisible y a escala 0,2. Fin: visible a escala 1. | Debe reproducirse al elegir la fecha. Recomendación: no repetirlo al volver a una pantalla que ya tenía la fecha guardada. |
+| 2 | `entradas.html`, clases `.unfold-a` y `.unfold-b`, keyframes `unfoldA/B` | Inicio: lista oculta con `clip-path` cerrado y desplazada 10 px hacia arriba. Fin: visible. Retraso de 200 ms para esperar el check. | El retraso es parte del diseño: primero se confirma la fecha, después aparecen los horarios. |
+| 3 | `entradas.html`, método `tap()` con Web Animations API | El número entra desde abajo al sumar y desde arriba al restar; el botón se hunde 3 px y vuelve. | Mantener el número en un contenedor con `overflow: hidden` para que no se vea el desplazamiento. |
+| 4 | `entradas.html`, método `tap()`, elementos `[data-fly]` y `[data-ticket-icon]` | Solo al sumar (no al restar). El mini ticket sale del "+", sube en arco y llega al ícono del Total; el ícono da el "sello" 330 ms después. | Calcular origen y destino con `getBoundingClientRect` en cada pulsación. Si el ícono no está visible, omitir la animación. |
+| 5 | `entradas.html`, clases `.pay-ready` y `.pay-arrow`, keyframes `payIn` y `arrow` | Se dispara al pasar de selección incompleta a completa. Gris `#EDEDED` → rojo `#BB222B`, con un pulso de escala y un anillo que se desvanece. | No repetir el pulso si el botón ya estaba activo. |
+| 6 | `confirmacion.html`, clases `.draw-a/.draw-b`, keyframes `drawA/B` | El trazo del check se dibuja de 1,2 a 0 de `stroke-dashoffset`. Retraso de 100 ms. | El SVG debe tener `pathLength="1"` para que los valores sean independientes del tamaño. |
+| 7 | `confirmacion.html`, clases `.enter-a/.enter-b`, keyframes `enterA/B` | La tarjeta de entradas sube 32 px mientras aparece. Retraso de 400 ms para que el check se vea primero. | Aplicar solo a la primera carga de la pantalla. |
+| 8 | `pago.html`, clase `.sk`, keyframes `sk` | Mientras cargan los métodos de pago. Pulso de opacidad en bucle. Termina cuando llegan los datos. | La clase recomienda shimmer; es una mejora pendiente. |
+| 9 | `confirmacion.html`, clase `.slide`, keyframes `slide` | Barra indeterminada en el estado de espera de Pix. Se detiene al recibir el pago o al vencer. | Si hay progreso real (por ejemplo, tiempo restante), usar una barra determinada. |
+| 10 | `css/site.css`, clase `.fade-in` | Se aplica al panel que aparece: calendario, info de Pix, QR de Pix y formulario de tarjeta. Solo opacidad, 0 a 1. | Mantener el foco en el botón que abrió el panel; el panel no debe robarlo. |
+| 11 | `css/site.css`, regla `@view-transition { navigation: auto }` | Fundido cruzado de 250 ms al navegar. Respaldo en `js/dc-lite.js`: fundido de salida de 200 ms y de entrada de 250 ms. | En una SPA usar la View Transitions API del router. En sitio multipágina, mantener la regla CSS; la compatibilidad actual está en Chrome y Edge. |
+| 12 | `js/dc-lite.js` (bloque "Snackbar") y `css/site.css`, id `#snackbar` | Aparece 200 ms, visible 4 s, desaparece 200 ms. Una sola instancia: una nueva pulsación reinicia el contador. Se coloca encima de la barra inferior para no tapar el botón de pago (en Pago por el atributo `[data-bottom-bar]`; en Entradas por la posición de la barra). | **Solo prototipo.** Marca lo que está fuera del alcance. No debe llegar a producción. Si se reutiliza el patrón para avisos reales, conservar `role="status"` y `aria-live="polite"`. |
+| 13 | `pago.html`, clase `.spin`, keyframes `spin`; redirección en `renderVals()` | Se muestra al completar el pago y navega solo a Confirmación a los 2,2 s. Incluye un enlace de salida "Si no avanza, toca aquí". | Reemplazar los 2,2 s por el estado real del pago: avanzar cuando el servidor confirme, con un tiempo máximo y un mensaje si se excede. Conservar `role="status"`. |
+
+### 9.3 Criterios de aceptación
+
+1. Todas las animaciones respetan `prefers-reduced-motion`: con la preferencia activa no hay movimiento y la interfaz sigue siendo comprensible.
+2. Ninguna microinteracción mueve el contenido que rodea (sin saltos de layout).
+3. Las duraciones coinciden con la tabla de la sección 5; las desviaciones (#3, #4, #8) están documentadas arriba.
+4. Los avisos (snackbar, spinner) se anuncian a lectores de pantalla mediante `role="status"`.
+5. Ningún elemento animado queda inalcanzable por teclado mientras se anima.
